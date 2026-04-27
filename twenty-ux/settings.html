@@ -1,0 +1,3411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="components/components.css">
+  <style>
+    body {
+      background-color: var(--color-bg-secondary);
+    }
+
+    .settings-layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .settings-sidebar {
+      width: 240px;
+      background-color: var(--color-bg-secondary);
+      border-right: 1px solid var(--color-border-primary);
+      padding: 16px 12px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      overflow-y: auto;
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px;
+      margin-bottom: 24px;
+    }
+
+    .sidebar-header h1 {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .nav-section {
+      margin-bottom: 24px;
+    }
+
+    .nav-section-title {
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 8px 12px;
+      margin-bottom: 4px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      color: var(--color-text-secondary);
+      text-decoration: none;
+      border-radius: var(--radius-md);
+      font-size: var(--font-size-sm);
+      cursor: pointer;
+      transition: all var(--transition-normal);
+    }
+
+    .nav-item:hover {
+      background-color: var(--color-bg-hover);
+      color: var(--color-text-primary);
+    }
+
+    .nav-item.active {
+      background-color: var(--color-bg-active);
+      color: var(--color-text-primary);
+      font-weight: var(--font-weight-medium);
+    }
+
+    .nav-item svg {
+      flex-shrink: 0;
+      opacity: 0.6;
+    }
+
+    .nav-item:hover svg,
+    .nav-item.active svg {
+      opacity: 1;
+    }
+
+    /* Main Content */
+    .settings-main {
+      flex: 1;
+      margin-left: 240px;
+      background-color: var(--color-bg-primary);
+      min-height: 100vh;
+    }
+
+    .settings-header {
+      padding: 16px 32px;
+      border-bottom: 1px solid var(--color-border-primary);
+    }
+
+    .settings-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: var(--font-size-sm);
+      color: var(--color-text-tertiary);
+    }
+
+    .settings-breadcrumb .current {
+      color: var(--color-text-primary);
+      font-weight: var(--font-weight-medium);
+    }
+
+    .settings-content {
+      padding: 32px;
+      max-width: 640px;
+      transition: max-width var(--transition-normal);
+    }
+
+    .settings-content.pro-mode-active,
+    .settings-content.wide-layout {
+      max-width: 1200px;
+    }
+
+    .page-title {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-semibold);
+      margin-bottom: 8px;
+    }
+
+    .page-header-with-select {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 8px;
+    }
+
+    .page-header-with-select .page-title {
+      margin-bottom: 0;
+    }
+
+    .model-select-wrapper {
+      position: relative;
+    }
+
+    .model-select {
+      height: 32px;
+      padding: 0 32px 0 12px;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      background-color: var(--color-bg-secondary);
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='12' height='12' viewBox='0 0 12 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3 4.5L6 7.5L9 4.5' stroke='%23666666' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      transition: all var(--transition-normal);
+    }
+
+    .model-select:hover {
+      border-color: var(--color-text-tertiary);
+    }
+
+    .model-select:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.1);
+    }
+
+    /* Pro Mode Toggle */
+    .pro-mode-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-lg);
+      margin-bottom: 24px;
+    }
+
+    .pro-mode-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pro-mode-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      border-radius: var(--radius-full);
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-semibold);
+      color: white;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .pro-mode-text {
+      color: var(--color-text-primary);
+      font-size: var(--font-size-sm);
+    }
+
+    .pro-mode-text span {
+      color: var(--color-text-tertiary);
+    }
+
+    /* Agent Studio Layout */
+    .agent-studio {
+      display: none;
+    }
+
+    .agent-studio.active {
+      display: block;
+    }
+
+    .normal-mode-content {
+      display: block;
+    }
+
+    .normal-mode-content.hidden {
+      display: none;
+    }
+
+    .agent-studio-layout {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .agent-studio-main {
+      min-width: 0;
+    }
+
+    /* Agent Studio Tabs */
+    .studio-tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 24px;
+      background: var(--color-bg-secondary);
+      padding: 4px;
+      border-radius: var(--radius-lg);
+      width: fit-content;
+    }
+
+    .studio-tab {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text-secondary);
+      background: transparent;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all var(--transition-normal);
+    }
+
+    .studio-tab:hover {
+      color: var(--color-text-primary);
+      background: var(--color-bg-hover);
+    }
+
+    .studio-tab.active {
+      color: var(--color-text-primary);
+      background: var(--color-bg-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .studio-tab svg {
+      opacity: 0.7;
+    }
+
+    .studio-tab.active svg {
+      opacity: 1;
+    }
+
+    /* Agent Title */
+    .agent-title {
+      font-size: 28px;
+      font-weight: var(--font-weight-bold);
+      margin-bottom: 32px;
+    }
+
+    /* Studio Section */
+    .studio-section {
+      margin-bottom: 32px;
+    }
+
+    .studio-section-title {
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-semibold);
+      margin-bottom: 4px;
+    }
+
+    .studio-section-desc {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      margin-bottom: 16px;
+    }
+
+    /* Capability Chips */
+    .capability-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .capability-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: var(--color-bg-primary);
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-md);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      cursor: pointer;
+      transition: all var(--transition-normal);
+    }
+
+    .capability-chip:hover {
+      border-color: var(--color-text-tertiary);
+      background: var(--color-bg-hover);
+    }
+
+    .capability-chip svg {
+      color: var(--color-text-tertiary);
+    }
+
+    .add-chip {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      justify-content: center;
+      border-style: dashed;
+    }
+
+    .add-chip:hover {
+      border-style: solid;
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+
+    .add-chip:hover svg {
+      color: var(--color-accent);
+    }
+
+    /* Instructions Textarea */
+    .instructions-textarea {
+      width: 100%;
+      min-height: 80px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: var(--font-size-sm);
+      line-height: 1.5;
+      color: var(--color-text-primary);
+      background: var(--color-bg-primary);
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-lg);
+      resize: vertical;
+      transition: all var(--transition-normal);
+    }
+
+    .instructions-textarea:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.1);
+    }
+
+    .instructions-textarea::placeholder {
+      color: var(--color-text-placeholder);
+    }
+
+    /* Guardrail Card */
+    .guardrail-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px;
+      background: var(--color-bg-primary);
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-lg);
+      margin-bottom: 16px;
+    }
+
+    .guardrail-icon {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--color-bg-secondary);
+      border-radius: var(--radius-md);
+      color: var(--color-text-secondary);
+      flex-shrink: 0;
+    }
+
+    .guardrail-info {
+      flex: 1;
+    }
+
+    .guardrail-title {
+      font-weight: var(--font-weight-medium);
+      margin-bottom: 2px;
+    }
+
+    .guardrail-desc {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-tertiary);
+    }
+
+    .guardrail-status {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      flex-shrink: 0;
+    }
+
+    /* Available Guardrails Header */
+    .available-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .available-title {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+    }
+
+    .add-guardrail-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: color var(--transition-normal);
+    }
+
+    .add-guardrail-btn:hover {
+      color: var(--color-text-primary);
+    }
+
+    /* Empty Guardrail Box */
+    .guardrail-empty {
+      padding: 48px 32px;
+      background: var(--color-bg-primary);
+      border: 1px dashed var(--color-border-primary);
+      border-radius: var(--radius-lg);
+      text-align: center;
+    }
+
+    .guardrail-empty-title {
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-medium);
+      margin-bottom: 8px;
+    }
+
+    .guardrail-empty-desc {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-tertiary);
+      max-width: 420px;
+      margin: 0 auto 20px;
+      line-height: 1.5;
+    }
+
+    /* Preview Panel */
+    .preview-panel {
+      background: var(--color-bg-primary);
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-xl);
+      display: flex;
+      flex-direction: column;
+      min-height: 500px;
+      height: calc(100vh - 280px);
+      max-height: 700px;
+      position: sticky;
+      top: 24px;
+    }
+
+    .preview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--color-border-primary);
+    }
+
+    .preview-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .preview-close {
+      color: var(--color-text-tertiary);
+    }
+
+    .preview-title {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+    }
+
+    .preview-new-chat {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .preview-new-chat:hover {
+      color: var(--color-text-primary);
+    }
+
+    .preview-body {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .preview-suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .suggestion-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: var(--color-bg-secondary);
+      color: var(--color-text-primary);
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-full);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      cursor: pointer;
+      transition: all var(--transition-normal);
+    }
+
+    .suggestion-chip:hover {
+      background: var(--color-bg-hover);
+      border-color: var(--color-text-tertiary);
+    }
+
+    .preview-input-area {
+      padding: 16px 20px;
+      border-top: 1px solid var(--color-border-primary);
+    }
+
+    .preview-input-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-lg);
+    }
+
+    .preview-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-size: var(--font-size-sm);
+      color: var(--color-text-primary);
+      outline: none;
+    }
+
+    .preview-input::placeholder {
+      color: var(--color-text-placeholder);
+    }
+
+    .preview-send {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: none;
+      border: none;
+      color: var(--color-text-tertiary);
+      cursor: pointer;
+      border-radius: var(--radius-md);
+      transition: all var(--transition-normal);
+    }
+
+    .preview-send:hover {
+      background: var(--color-bg-hover);
+      color: var(--color-text-primary);
+    }
+
+    .page-description {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      margin-bottom: 32px;
+    }
+
+    /* Agent Studio Page */
+    .agent-studio-page {
+      max-width: 100% !important;
+    }
+
+    .agent-hero {
+      text-align: center;
+      padding: 48px 24px;
+      max-width: 600px;
+      margin: 0 auto 32px;
+    }
+
+    .agent-hero-title {
+      font-size: 32px;
+      font-weight: var(--font-weight-bold);
+      margin-bottom: 12px;
+      color: var(--color-text-primary);
+    }
+
+    .agent-hero-desc {
+      font-size: var(--font-size-md);
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .agent-hero-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    /* Agent Toolbar */
+    .agent-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--color-border-secondary);
+    }
+
+    .agent-tabs {
+      display: flex;
+      gap: 4px;
+    }
+
+    .agent-tab {
+      padding: 8px 16px;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text-secondary);
+      background: none;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all var(--transition-normal);
+    }
+
+    .agent-tab:hover {
+      color: var(--color-text-primary);
+      background: var(--color-bg-hover);
+    }
+
+    .agent-tab.active {
+      color: var(--color-text-primary);
+      background: var(--color-bg-active);
+    }
+
+    .agent-toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .view-toggle {
+      display: flex;
+      background: var(--color-bg-secondary);
+      border-radius: var(--radius-md);
+      padding: 2px;
+      margin-right: 8px;
+    }
+
+    .view-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 28px;
+      background: none;
+      border: none;
+      border-radius: var(--radius-sm);
+      color: var(--color-text-tertiary);
+      cursor: pointer;
+      transition: all var(--transition-normal);
+    }
+
+    .view-btn:hover {
+      color: var(--color-text-secondary);
+    }
+
+    .view-btn.active {
+      background: var(--color-bg-primary);
+      color: var(--color-text-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Agent Cards Grid */
+    .agent-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .agent-card {
+      background: var(--color-bg-primary);
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      cursor: pointer;
+      transition: all var(--transition-normal);
+    }
+
+    .agent-card:hover {
+      border-color: var(--color-text-tertiary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .agent-card-header {
+      position: relative;
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .agent-card-blue {
+      background: #7CB9E8;
+    }
+
+    .agent-card-yellow {
+      background: #F4D03F;
+    }
+
+    .agent-card-pink {
+      background: #F8BBD9;
+    }
+
+    .agent-card-green {
+      background: #A8E6CF;
+    }
+
+    .agent-card-purple {
+      background: #D8B4FE;
+    }
+
+    .agent-card-code {
+      font-size: 56px;
+      font-weight: var(--font-weight-bold);
+      color: rgba(255, 255, 255, 0.6);
+      letter-spacing: -2px;
+      user-select: none;
+    }
+
+    .agent-card-avatar {
+      position: absolute;
+      bottom: -16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 3px solid var(--color-bg-primary);
+      overflow: hidden;
+      background: var(--color-bg-secondary);
+    }
+
+    .agent-card-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .agent-card-body {
+      padding: 20px 16px 16px;
+    }
+
+    .agent-card-title {
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-semibold);
+      margin-bottom: 8px;
+      color: var(--color-text-primary);
+    }
+
+    .agent-card-desc {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .agent-card-footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--color-border-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: var(--font-size-xs);
+      color: var(--color-text-tertiary);
+    }
+
+    .agent-card-status {
+      color: var(--color-text-secondary);
+    }
+
+    .agent-card-status::after {
+      content: "·";
+      margin-left: 8px;
+    }
+
+    /* Settings Sections */
+    .settings-section {
+      display: none;
+    }
+
+    .settings-section.active {
+      display: block;
+    }
+
+    .settings-group {
+      margin-bottom: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--color-border-secondary);
+    }
+
+    .settings-group:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .settings-group-title {
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-medium);
+      margin-bottom: 4px;
+    }
+
+    .settings-group-description {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      margin-bottom: 16px;
+    }
+
+    /* Setting Row */
+    .setting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--color-border-secondary);
+    }
+
+    .setting-row:first-child {
+      padding-top: 0;
+    }
+
+    .setting-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .setting-info {
+      flex: 1;
+      padding-right: 24px;
+    }
+
+    .setting-label {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      margin-bottom: 2px;
+    }
+
+    .setting-description {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-tertiary);
+    }
+
+    .setting-control {
+      flex-shrink: 0;
+    }
+
+    /* Input styles */
+    .input-field {
+      margin-bottom: 16px;
+    }
+
+    .input-field:last-child {
+      margin-bottom: 0;
+    }
+
+    .input-field label {
+      display: block;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .input-field input,
+    .input-field select {
+      width: 100%;
+      max-width: 320px;
+    }
+
+    /* Card list */
+    .card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .list-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-lg);
+    }
+
+    .list-card-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--color-bg-primary);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text-secondary);
+    }
+
+    .list-card-content {
+      flex: 1;
+    }
+
+    .list-card-title {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+    }
+
+    .list-card-description {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-tertiary);
+    }
+
+    /* Memory items */
+    .memory-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--color-border-secondary);
+    }
+
+    .memory-item:last-child {
+      border-bottom: none;
+    }
+
+    .memory-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--color-accent-light);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-accent);
+      flex-shrink: 0;
+    }
+
+    .memory-content {
+      flex: 1;
+    }
+
+    .memory-text {
+      font-size: var(--font-size-sm);
+      margin-bottom: 4px;
+    }
+
+    .memory-meta {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-tertiary);
+    }
+
+    .memory-actions {
+      flex-shrink: 0;
+    }
+
+    /* Danger zone */
+    .danger-zone {
+      background: var(--color-error-light);
+      border: 1px solid var(--color-error);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .danger-zone .settings-group-title {
+      color: var(--color-error);
+    }
+
+    /* Computer Tabs */
+    .computer-tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 1px solid var(--color-border-primary);
+      margin-bottom: 0;
+    }
+
+    .computer-tab {
+      padding: 12px 16px;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text-secondary);
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      transition: all var(--transition-normal);
+      margin-bottom: -1px;
+    }
+
+    .computer-tab:hover {
+      color: var(--color-text-primary);
+    }
+
+    .computer-tab.active {
+      color: var(--color-text-primary);
+      border-bottom-color: var(--color-primary);
+    }
+
+    .computer-tab-content {
+      display: none;
+    }
+
+    .computer-tab-content.active {
+      display: block;
+    }
+
+    /* Table Toolbar */
+    .table-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--color-border-secondary);
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .toolbar-search {
+      margin-left: 8px;
+    }
+
+    /* Capabilities Table */
+    .capabilities-table {
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-top: 16px;
+    }
+
+    .table-header-row {
+      display: grid;
+      grid-template-columns: 1fr 120px 120px 48px;
+      padding: 12px 16px;
+      background: var(--color-bg-secondary);
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text-tertiary);
+      border-bottom: 1px solid var(--color-border-primary);
+    }
+
+    .table-body {
+      max-height: 480px;
+      overflow-y: auto;
+    }
+
+    .table-row {
+      display: grid;
+      grid-template-columns: 1fr 120px 120px 48px;
+      padding: 12px 16px;
+      align-items: center;
+      border-bottom: 1px solid var(--color-border-secondary);
+      font-size: var(--font-size-sm);
+      transition: background var(--transition-normal);
+    }
+
+    .table-row:last-child {
+      border-bottom: none;
+    }
+
+    .table-row:hover {
+      background: var(--color-bg-hover);
+    }
+
+    .table-col.col-name {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .capability-icon {
+      color: var(--color-text-tertiary);
+      flex-shrink: 0;
+    }
+
+    .workflow-icon {
+      color: var(--color-accent);
+    }
+
+    .status-text {
+      color: var(--color-text-secondary);
+    }
+
+    .col-type {
+      color: var(--color-text-secondary);
+    }
+
+    .col-actions {
+      text-align: right;
+    }
+
+    /* Empty State */
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 64px 32px;
+      text-align: center;
+    }
+
+    .empty-state-title {
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-medium);
+      margin-bottom: 8px;
+    }
+
+    .empty-state-description {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+      max-width: 320px;
+    }
+
+    /* Marketplace Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .marketplace-modal {
+      width: 900px;
+      max-width: 95vw;
+      max-height: 85vh;
+      background: var(--color-bg-primary);
+      border-radius: var(--radius-xl);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--color-border-primary);
+    }
+
+    .modal-title {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .modal-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px;
+    }
+
+    .marketplace-search {
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    .marketplace-search input {
+      width: 100%;
+      height: 40px;
+      padding-left: 40px;
+    }
+
+    .marketplace-search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--color-text-tertiary);
+    }
+
+    .marketplace-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .marketplace-tab {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text-secondary);
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: all var(--transition-normal);
+    }
+
+    .marketplace-tab:hover {
+      background: var(--color-bg-hover);
+    }
+
+    .marketplace-tab.active {
+      background: var(--color-bg-primary);
+      border-color: var(--color-primary);
+      color: var(--color-text-primary);
+    }
+
+    .marketplace-tab svg {
+      opacity: 0.7;
+    }
+
+    .marketplace-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .marketplace-card {
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      transition: all var(--transition-normal);
+    }
+
+    .marketplace-card:hover {
+      border-color: var(--color-text-tertiary);
+    }
+
+    .marketplace-card-icon {
+      width: 32px;
+      height: 32px;
+      margin-bottom: 12px;
+      color: var(--color-text-secondary);
+    }
+
+    .marketplace-card-title {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-semibold);
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .marketplace-card-description {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-tertiary);
+      margin-bottom: 16px;
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .marketplace-card .btn {
+      width: 100%;
+    }
+
+    /* Add Capability Modal */
+    .add-capability-modal {
+      width: 420px;
+      background: var(--color-bg-primary);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+
+    .add-capability-content {
+      padding: 24px;
+    }
+
+    .capability-preview {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      background: var(--color-bg-secondary);
+      border-radius: var(--radius-lg);
+      margin-bottom: 24px;
+    }
+
+    .capability-preview-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--color-bg-primary);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text-secondary);
+    }
+
+    .capability-preview-info {
+      flex: 1;
+    }
+
+    .capability-preview-title {
+      font-weight: var(--font-weight-medium);
+      margin-bottom: 2px;
+    }
+
+    .capability-preview-desc {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-tertiary);
+    }
+
+    .add-options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .add-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px;
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      transition: all var(--transition-normal);
+    }
+
+    .add-option:hover {
+      border-color: var(--color-text-tertiary);
+      background: var(--color-bg-hover);
+    }
+
+    .add-option.selected {
+      border-color: var(--color-primary);
+      background: var(--color-bg-secondary);
+    }
+
+    .add-option-radio {
+      margin-top: 2px;
+    }
+
+    .add-option-content {
+      flex: 1;
+    }
+
+    .add-option-title {
+      font-weight: var(--font-weight-medium);
+      margin-bottom: 2px;
+    }
+
+    .add-option-desc {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-tertiary);
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      padding: 16px 24px;
+      border-top: 1px solid var(--color-border-primary);
+      background: var(--color-bg-secondary);
+    }
+  </style>
+</head>
+<body>
+  <div class="settings-layout">
+    <!-- Sidebar -->
+    <aside class="settings-sidebar">
+      <div class="sidebar-header">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 2V5M12 19V22M2 12H5M19 12H22M4.93 4.93L7.05 7.05M16.95 16.95L19.07 19.07M4.93 19.07L7.05 16.95M16.95 7.05L19.07 4.93" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <h1>Settings</h1>
+      </div>
+
+      <nav>
+        <!-- Org Preferences Section -->
+        <div class="nav-section">
+          <div class="nav-section-title">Org Preferences</div>
+          <a class="nav-item active" data-section="computer" onclick="showSection('computer')">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <rect x="2" y="3" width="12" height="8" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M5 14H11M8 11V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span>Computer</span>
+          </a>
+          <a class="nav-item" data-section="security" onclick="showSection('security')">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M8 2L3 4V7C3 10.31 5.13 13.36 8 14C10.87 13.36 13 10.31 13 7V4L8 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+            <span>Security</span>
+          </a>
+          <a class="nav-item" data-section="org-details" onclick="showSection('org-details')">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <rect x="2" y="2" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M5 6H11M5 9H9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span>Org Details</span>
+          </a>
+        </div>
+
+        <!-- My Preferences Section -->
+        <div class="nav-section">
+          <div class="nav-section-title">My Preferences</div>
+          <a class="nav-item" data-section="my-computer" onclick="showSection('my-computer')">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <rect x="3" y="2" width="10" height="12" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M6 11H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span>My Computer</span>
+          </a>
+          <a class="nav-item" data-section="memory" onclick="showSection('memory')">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M8 5V8L10 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Memory</span>
+          </a>
+        </div>
+
+        <!-- Agent Studio Section -->
+        <div class="nav-section">
+          <div class="nav-section-title">Agent Studio</div>
+          <a class="nav-item" data-section="agent-studio" onclick="showSection('agent-studio')">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M8 2L2 5V8C2 11.31 4.46 14.36 8 15C11.54 14.36 14 11.31 14 8V5L8 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <circle cx="8" cy="7" r="2" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M6 11C6 9.9 6.9 9 8 9C9.1 9 10 9.9 10 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span>Agents</span>
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="settings-main">
+      <header class="settings-header">
+        <nav class="settings-breadcrumb">
+          <span>Settings</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="current" id="breadcrumb-current">Computer</span>
+        </nav>
+      </header>
+
+      <div class="settings-content">
+        <!-- Computer Section -->
+        <section id="section-computer" class="settings-section active">
+          <div class="page-header-with-select">
+            <h2 class="page-title">Computer</h2>
+            <div class="model-select-wrapper">
+              <select class="select model-select" id="model-select">
+                <option value="computer-v1">Computer v1</option>
+                <option value="computer-v2" selected>Computer v2</option>
+                <option value="claude-4.5">Claude 4.5</option>
+                <option value="claude-opus">Claude Opus</option>
+                <option value="gpt-4o">GPT-4o</option>
+              </select>
+            </div>
+          </div>
+          <p class="page-description">Configure organization-wide computer settings and resources.</p>
+
+          <!-- Pro Mode Toggle -->
+          <div class="pro-mode-banner">
+            <div class="pro-mode-info">
+              <div class="pro-mode-badge">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                  <path d="M6 1L7.5 4.5L11 5L8.5 7.5L9.5 11L6 9L2.5 11L3.5 7.5L1 5L4.5 4.5L6 1Z" fill="currentColor"/>
+                </svg>
+                PRO
+              </div>
+              <div class="pro-mode-text">
+                Pro Mode <span>— Full agent studio with advanced configuration</span>
+              </div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" class="toggle-input" id="pro-mode-toggle" onchange="toggleProMode()">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <!-- Agent Studio (Pro Mode) -->
+          <div class="agent-studio" id="agent-studio">
+            <!-- Studio Tabs -->
+            <div class="studio-tabs">
+              <button class="studio-tab active">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                  <rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                  <rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                  <rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+                Build
+              </button>
+              <button class="studio-tab">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M5 3L12 8L5 13V3Z" fill="currentColor"/>
+                </svg>
+                Test
+              </button>
+              <button class="studio-tab">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <rect x="2" y="10" width="2" height="4" rx="0.5" fill="currentColor"/>
+                  <rect x="5" y="7" width="2" height="7" rx="0.5" fill="currentColor"/>
+                  <rect x="8" y="4" width="2" height="10" rx="0.5" fill="currentColor"/>
+                  <rect x="11" y="2" width="2" height="12" rx="0.5" fill="currentColor"/>
+                </svg>
+                Observe
+              </button>
+            </div>
+
+            <div class="agent-studio-layout">
+              <!-- Main Content -->
+              <div class="agent-studio-main">
+                <h1 class="agent-title">Org Computer Agent</h1>
+
+                <!-- Capabilities Section -->
+                <div class="studio-section">
+                  <h3 class="studio-section-title">Capabilities</h3>
+                  <p class="studio-section-desc">Build your agent's knowledge, give it tools to take action, and add skills so it can perform tasks for you, on demand or automatically.</p>
+
+                  <div class="capability-chips">
+                    <div class="capability-chip">
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                        <rect x="1" y="1" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="8" y="1" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="1" y="8" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="8" y="8" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      </svg>
+                      ListIssues
+                    </div>
+                    <div class="capability-chip">
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                        <rect x="1" y="1" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="8" y="1" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="1" y="8" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="8" y="8" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      </svg>
+                      GetNodeSchema
+                    </div>
+                    <div class="capability-chip">
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                        <rect x="1" y="1" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="8" y="1" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="1" y="8" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="8" y="8" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      </svg>
+                      UpdateIssue
+                    </div>
+                    <button class="capability-chip add-chip" onclick="openMarketplace()">
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                        <path d="M7 2V12M2 7H12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Instructions Section -->
+                <div class="studio-section">
+                  <h3 class="studio-section-title">Instructions</h3>
+                  <p class="studio-section-desc">Write your agent's main instructions.</p>
+
+                  <textarea class="instructions-textarea" placeholder="Enter instructions for your agent...">Be helpful and polite 0997b500-0bdf-4767-a7bd-73f820fa7b82 5daa8fe9-9cc9-4988-b45a-11bdc682ce44 0d01ced3-4bdf-4a0c-aaaa-aea315e01bbf</textarea>
+                </div>
+
+                <!-- Guardrails Section -->
+                <div class="studio-section">
+                  <h3 class="studio-section-title">Guardrails</h3>
+                  <p class="studio-section-desc">Set clear boundaries for how your agent responds, escalates, and stays on-brand — especially in edge cases.</p>
+
+                  <div class="guardrail-card">
+                    <div class="guardrail-icon">
+                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M10 2L3 5V9C3 13.42 5.87 17.52 10 18.5C14.13 17.52 17 13.42 17 9V5L10 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                        <path d="M7 10L9 12L13 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </div>
+                    <div class="guardrail-info">
+                      <div class="guardrail-title">Default Guardrails</div>
+                      <div class="guardrail-desc">Protects customers and your business by automatically handling sensitive data, unsafe prompts, and harmful language.</div>
+                    </div>
+                    <div class="guardrail-status">Always on</div>
+                  </div>
+
+                  <div class="available-header">
+                    <span class="available-title">Available Guardrails</span>
+                    <button class="add-guardrail-btn">
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                        <path d="M7 2V12M2 7H12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                      </svg>
+                      Add guardrail
+                    </button>
+                  </div>
+
+                  <div class="guardrail-empty">
+                    <div class="guardrail-empty-title">Add Guardrail</div>
+                    <div class="guardrail-empty-desc">Customize how your agent behaves in sensitive, risky, or high-impact situations, like competitor questions, negative sentiment, or policy boundaries.</div>
+                    <button class="btn btn-secondary">
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                        <path d="M7 2V12M2 7H12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                      </svg>
+                      Add guardrail
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Preview Panel -->
+              <div class="preview-panel">
+                <div class="preview-header">
+                  <div class="preview-header-left">
+                    <svg class="preview-close" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    <span class="preview-title">Preview</span>
+                  </div>
+                  <button class="preview-new-chat">New Chat</button>
+                </div>
+
+                <div class="preview-body">
+                  <!-- Empty state - chat messages will appear here -->
+                </div>
+
+                <div class="preview-input-area">
+                  <div class="preview-input-wrapper">
+                    <input type="text" class="preview-input" placeholder="Ask your agent">
+                    <button class="preview-send">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Normal Mode Content -->
+          <div class="normal-mode-content" id="normal-mode-content">
+            <!-- Tabs -->
+            <div class="computer-tabs">
+            <button class="computer-tab active" data-tab="capabilities">Capabilities</button>
+            <button class="computer-tab" data-tab="guardrails">Guardrails</button>
+          </div>
+
+          <!-- Capabilities Tab Content -->
+          <div id="tab-capabilities" class="computer-tab-content active">
+            <!-- Toolbar -->
+            <div class="table-toolbar">
+              <div class="toolbar-left">
+                <button class="btn btn-ghost btn-icon" title="Search" onclick="toggleSearch()">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M11 11L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </button>
+                <button class="btn btn-ghost btn-icon" title="Add Capability" onclick="openMarketplace()">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </button>
+                <button class="btn btn-ghost btn-sm">Clear</button>
+              </div>
+              <div class="toolbar-search" id="toolbar-search" style="display: none;">
+                <input type="text" class="input" placeholder="Search capabilities..." style="width: 240px; height: 32px;">
+              </div>
+            </div>
+
+            <!-- Capabilities Table -->
+            <div class="capabilities-table">
+              <div class="table-header-row">
+                <div class="table-col col-name">Name</div>
+                <div class="table-col col-status">Status</div>
+                <div class="table-col col-type">Type</div>
+                <div class="table-col col-actions"></div>
+              </div>
+
+              <div class="table-body">
+                <div class="table-row">
+                  <div class="table-col col-name">
+                    <svg class="capability-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      <rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      <rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      <rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                    <span>UpdateIssue</span>
+                  </div>
+                  <div class="table-col col-status"><span class="status-text">Active</span></div>
+                  <div class="table-col col-type">Tool</div>
+                  <div class="table-col col-actions">
+                    <button class="btn btn-ghost btn-icon btn-sm">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="4" r="1" fill="currentColor"/><circle cx="8" cy="8" r="1" fill="currentColor"/><circle cx="8" cy="12" r="1" fill="currentColor"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="table-row">
+                  <div class="table-col col-name">
+                    <svg class="capability-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      <rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      <rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      <rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                    <span>CreateIssue</span>
+                  </div>
+                  <div class="table-col col-status"><span class="status-text">Active</span></div>
+                  <div class="table-col col-type">Tool</div>
+                  <div class="table-col col-actions">
+                    <button class="btn btn-ghost btn-icon btn-sm">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="4" r="1" fill="currentColor"/><circle cx="8" cy="8" r="1" fill="currentColor"/><circle cx="8" cy="12" r="1" fill="currentColor"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="table-row">
+                  <div class="table-col col-name">
+                    <svg class="capability-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      <rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      <rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      <rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                    <span>UpdateTicket</span>
+                  </div>
+                  <div class="table-col col-status"><span class="status-text">Active</span></div>
+                  <div class="table-col col-type">Tool</div>
+                  <div class="table-col col-actions">
+                    <button class="btn btn-ghost btn-icon btn-sm">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="4" r="1" fill="currentColor"/><circle cx="8" cy="8" r="1" fill="currentColor"/><circle cx="8" cy="12" r="1" fill="currentColor"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="table-row">
+                  <div class="table-col col-name">
+                    <svg class="capability-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      <rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      <rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      <rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                    <span>CreateTicket</span>
+                  </div>
+                  <div class="table-col col-status"><span class="status-text">Active</span></div>
+                  <div class="table-col col-type">Tool</div>
+                  <div class="table-col col-actions">
+                    <button class="btn btn-ghost btn-icon btn-sm">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="4" r="1" fill="currentColor"/><circle cx="8" cy="8" r="1" fill="currentColor"/><circle cx="8" cy="12" r="1" fill="currentColor"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="table-row">
+                  <div class="table-col col-name">
+                    <svg class="capability-icon workflow-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <path d="M2 4H6M10 4H14M2 8H6M10 8H14M2 12H6M10 12H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                      <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>WorkflowAgentSupportSkill</span>
+                  </div>
+                  <div class="table-col col-status"><span class="status-text">Active</span></div>
+                  <div class="table-col col-type">Workflow</div>
+                  <div class="table-col col-actions">
+                    <button class="btn btn-ghost btn-icon btn-sm">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="4" r="1" fill="currentColor"/><circle cx="8" cy="8" r="1" fill="currentColor"/><circle cx="8" cy="12" r="1" fill="currentColor"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="table-row">
+                  <div class="table-col col-name">
+                    <svg class="capability-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      <rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      <rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      <rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                    <span>UpdateAccount</span>
+                  </div>
+                  <div class="table-col col-status"><span class="status-text">Active</span></div>
+                  <div class="table-col col-type">Tool</div>
+                  <div class="table-col col-actions">
+                    <button class="btn btn-ghost btn-icon btn-sm">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="4" r="1" fill="currentColor"/><circle cx="8" cy="8" r="1" fill="currentColor"/><circle cx="8" cy="12" r="1" fill="currentColor"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="table-row">
+                  <div class="table-col col-name">
+                    <svg class="capability-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      <rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      <rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      <rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                    <span>UpdateIncident</span>
+                  </div>
+                  <div class="table-col col-status"><span class="status-text">Active</span></div>
+                  <div class="table-col col-type">Tool</div>
+                  <div class="table-col col-actions">
+                    <button class="btn btn-ghost btn-icon btn-sm">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="4" r="1" fill="currentColor"/><circle cx="8" cy="8" r="1" fill="currentColor"/><circle cx="8" cy="12" r="1" fill="currentColor"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="table-row">
+                  <div class="table-col col-name">
+                    <svg class="capability-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      <rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      <rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      <rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                    <span>UpdateOpportunity</span>
+                  </div>
+                  <div class="table-col col-status"><span class="status-text">Active</span></div>
+                  <div class="table-col col-type">Tool</div>
+                  <div class="table-col col-actions">
+                    <button class="btn btn-ghost btn-icon btn-sm">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="4" r="1" fill="currentColor"/><circle cx="8" cy="8" r="1" fill="currentColor"/><circle cx="8" cy="12" r="1" fill="currentColor"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="table-row">
+                  <div class="table-col col-name">
+                    <svg class="capability-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      <rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      <rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      <rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                    <span>UpdateEnhancement</span>
+                  </div>
+                  <div class="table-col col-status"><span class="status-text">Active</span></div>
+                  <div class="table-col col-type">Tool</div>
+                  <div class="table-col col-actions">
+                    <button class="btn btn-ghost btn-icon btn-sm">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="4" r="1" fill="currentColor"/><circle cx="8" cy="8" r="1" fill="currentColor"/><circle cx="8" cy="12" r="1" fill="currentColor"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="table-row">
+                  <div class="table-col col-name">
+                    <svg class="capability-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      <rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      <rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      <rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                    <span>LinkConversationWithTicket</span>
+                  </div>
+                  <div class="table-col col-status"><span class="status-text">Active</span></div>
+                  <div class="table-col col-type">Tool</div>
+                  <div class="table-col col-actions">
+                    <button class="btn btn-ghost btn-icon btn-sm">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="4" r="1" fill="currentColor"/><circle cx="8" cy="8" r="1" fill="currentColor"/><circle cx="8" cy="12" r="1" fill="currentColor"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="table-row">
+                  <div class="table-col col-name">
+                    <svg class="capability-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      <rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      <rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      <rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                    <span>UpdateContact</span>
+                  </div>
+                  <div class="table-col col-status"><span class="status-text">Active</span></div>
+                  <div class="table-col col-type">Tool</div>
+                  <div class="table-col col-actions">
+                    <button class="btn btn-ghost btn-icon btn-sm">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="4" r="1" fill="currentColor"/><circle cx="8" cy="8" r="1" fill="currentColor"/><circle cx="8" cy="12" r="1" fill="currentColor"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="table-row">
+                  <div class="table-col col-name">
+                    <svg class="capability-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      <rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      <rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      <rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                    <span>LinkMeetingWithTicket</span>
+                  </div>
+                  <div class="table-col col-status"><span class="status-text">Active</span></div>
+                  <div class="table-col col-type">Tool</div>
+                  <div class="table-col col-actions">
+                    <button class="btn btn-ghost btn-icon btn-sm">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="4" r="1" fill="currentColor"/><circle cx="8" cy="8" r="1" fill="currentColor"/><circle cx="8" cy="12" r="1" fill="currentColor"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Guardrails Tab Content -->
+          <div id="tab-guardrails" class="computer-tab-content">
+            <div class="table-toolbar">
+              <div class="toolbar-left">
+                <button class="btn btn-ghost btn-icon" title="Search">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M11 11L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </button>
+                <button class="btn btn-ghost btn-icon" title="Add Guardrail">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </button>
+                <button class="btn btn-ghost btn-sm">Clear</button>
+              </div>
+            </div>
+
+            <div class="empty-state">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none" style="color: var(--color-text-tertiary); margin-bottom: 16px;">
+                <path d="M24 6L6 14V22C6 33.1 13.84 43.48 24 46C34.16 43.48 42 33.1 42 22V14L24 6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M18 24L22 28L30 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div class="empty-state-title">No guardrails configured</div>
+              <div class="empty-state-description">Add guardrails to control agent behavior and ensure compliance.</div>
+              <button class="btn btn-primary mt-4">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                Add Guardrail
+              </button>
+            </div>
+          </div>
+          </div><!-- End normal-mode-content -->
+        </section>
+
+        <!-- Security Section -->
+        <section id="section-security" class="settings-section">
+          <h2 class="page-title">Security</h2>
+          <p class="page-description">Manage security settings and access controls for your organization.</p>
+
+          <div class="settings-group">
+            <h3 class="settings-group-title">Authentication</h3>
+            <p class="settings-group-description">Configure how users authenticate to your organization.</p>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <div class="setting-label">Two-Factor Authentication</div>
+                <div class="setting-description">Require 2FA for all organization members</div>
+              </div>
+              <div class="setting-control">
+                <label class="toggle">
+                  <input type="checkbox" class="toggle-input" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <div class="setting-label">Single Sign-On (SSO)</div>
+                <div class="setting-description">Enable SSO with your identity provider</div>
+              </div>
+              <div class="setting-control">
+                <label class="toggle">
+                  <input type="checkbox" class="toggle-input">
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <div class="setting-label">Session Timeout</div>
+                <div class="setting-description">Automatically log out inactive users</div>
+              </div>
+              <div class="setting-control">
+                <select class="select" style="width: 140px;">
+                  <option>30 minutes</option>
+                  <option>1 hour</option>
+                  <option>4 hours</option>
+                  <option>24 hours</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <h3 class="settings-group-title">API Access</h3>
+            <p class="settings-group-description">Control API access for your organization.</p>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <div class="setting-label">API Access</div>
+                <div class="setting-description">Allow API access for integrations</div>
+              </div>
+              <div class="setting-control">
+                <label class="toggle">
+                  <input type="checkbox" class="toggle-input" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Org Details Section -->
+        <section id="section-org-details" class="settings-section">
+          <h2 class="page-title">Org Details</h2>
+          <p class="page-description">Manage your organization's profile and information.</p>
+
+          <div class="settings-group">
+            <h3 class="settings-group-title">Organization Profile</h3>
+            <p class="settings-group-description">Basic information about your organization.</p>
+
+            <div class="input-field">
+              <label>Organization Name</label>
+              <input type="text" class="input" value="Acme Corporation">
+            </div>
+
+            <div class="input-field">
+              <label>Organization ID</label>
+              <input type="text" class="input" value="org_abc123xyz" disabled style="background: var(--color-bg-tertiary);">
+            </div>
+
+            <div class="input-field">
+              <label>Industry</label>
+              <select class="select">
+                <option>Technology</option>
+                <option>Finance</option>
+                <option>Healthcare</option>
+                <option>Education</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="settings-group danger-zone">
+            <h3 class="settings-group-title">Danger Zone</h3>
+            <p class="settings-group-description">Irreversible actions that affect your entire organization.</p>
+
+            <button class="btn btn-danger">Delete Organization</button>
+          </div>
+        </section>
+
+        <!-- My Computer Section -->
+        <section id="section-my-computer" class="settings-section">
+          <div class="page-header-with-select">
+            <h2 class="page-title">Shashank's Computer</h2>
+            <div class="model-select-wrapper">
+              <select class="select model-select" id="my-model-select">
+                <option value="computer-v1">Computer v1</option>
+                <option value="computer-v2" selected>Computer v2</option>
+                <option value="claude-4.5">Claude 4.5</option>
+                <option value="claude-opus">Claude Opus</option>
+                <option value="gpt-4o">GPT-4o</option>
+              </select>
+            </div>
+          </div>
+          <p class="page-description">Configure your personal computer settings and capabilities.</p>
+
+          <!-- Pro Mode Toggle -->
+          <div class="pro-mode-banner">
+            <div class="pro-mode-info">
+              <div class="pro-mode-badge">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                  <path d="M6 1L7.5 4.5L11 5L8.5 7.5L9.5 11L6 9L2.5 11L3.5 7.5L1 5L4.5 4.5L6 1Z" fill="currentColor"/>
+                </svg>
+                PRO
+              </div>
+              <div class="pro-mode-text">
+                Pro Mode <span>— Full agent studio with advanced configuration</span>
+              </div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" class="toggle-input" id="my-pro-mode-toggle" onchange="toggleMyProMode()">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <!-- Agent Studio (Pro Mode) -->
+          <div class="agent-studio" id="my-agent-studio">
+            <!-- Studio Tabs -->
+            <div class="studio-tabs">
+              <button class="studio-tab active">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                  <rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                  <rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                  <rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+                Build
+              </button>
+              <button class="studio-tab">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M5 3L12 8L5 13V3Z" fill="currentColor"/>
+                </svg>
+                Test
+              </button>
+              <button class="studio-tab">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <rect x="2" y="10" width="2" height="4" rx="0.5" fill="currentColor"/>
+                  <rect x="5" y="7" width="2" height="7" rx="0.5" fill="currentColor"/>
+                  <rect x="8" y="4" width="2" height="10" rx="0.5" fill="currentColor"/>
+                  <rect x="11" y="2" width="2" height="12" rx="0.5" fill="currentColor"/>
+                </svg>
+                Observe
+              </button>
+            </div>
+
+            <div class="agent-studio-layout">
+              <!-- Main Content -->
+              <div class="agent-studio-main">
+                <h1 class="agent-title">Shashank's Computer</h1>
+
+                <!-- Capabilities Section -->
+                <div class="studio-section">
+                  <h3 class="studio-section-title">Capabilities</h3>
+                  <p class="studio-section-desc">Build your agent's knowledge, give it tools to take action, and add skills so it can perform tasks for you, on demand or automatically.</p>
+
+                  <div class="capability-chips">
+                    <div class="capability-chip">
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                        <rect x="1" y="1" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="8" y="1" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="1" y="8" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="8" y="8" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      </svg>
+                      WebSearch
+                    </div>
+                    <div class="capability-chip">
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                        <rect x="1" y="1" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="8" y="1" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="1" y="8" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="8" y="8" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      </svg>
+                      ArticleSearch
+                    </div>
+                    <div class="capability-chip">
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                        <rect x="1" y="1" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="8" y="1" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="1" y="8" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="8" y="8" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      </svg>
+                      CreateIssue
+                    </div>
+                    <button class="capability-chip add-chip" onclick="openMyMarketplace()">
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                        <path d="M7 2V12M2 7H12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Instructions Section -->
+                <div class="studio-section">
+                  <h3 class="studio-section-title">Instructions</h3>
+                  <p class="studio-section-desc">Write your agent's main instructions.</p>
+
+                  <textarea class="instructions-textarea" placeholder="Enter instructions for your agent...">Help me with my daily tasks. Be concise and efficient. Always provide code examples when relevant.</textarea>
+                </div>
+
+                <!-- Guardrails Section -->
+                <div class="studio-section">
+                  <h3 class="studio-section-title">Guardrails</h3>
+                  <p class="studio-section-desc">Set clear boundaries for how your agent responds, escalates, and stays on-brand — especially in edge cases.</p>
+
+                  <div class="guardrail-card">
+                    <div class="guardrail-icon">
+                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M10 2L3 5V9C3 13.42 5.87 17.52 10 18.5C14.13 17.52 17 13.42 17 9V5L10 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                        <path d="M7 10L9 12L13 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </div>
+                    <div class="guardrail-info">
+                      <div class="guardrail-title">Default Guardrails</div>
+                      <div class="guardrail-desc">Protects customers and your business by automatically handling sensitive data, unsafe prompts, and harmful language.</div>
+                    </div>
+                    <div class="guardrail-status">Always on</div>
+                  </div>
+
+                  <div class="available-header">
+                    <span class="available-title">Available Guardrails</span>
+                    <button class="add-guardrail-btn">
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                        <path d="M7 2V12M2 7H12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                      </svg>
+                      Add guardrail
+                    </button>
+                  </div>
+
+                  <div class="guardrail-empty">
+                    <div class="guardrail-empty-title">Add Guardrail</div>
+                    <div class="guardrail-empty-desc">Customize how your agent behaves in sensitive, risky, or high-impact situations, like competitor questions, negative sentiment, or policy boundaries.</div>
+                    <button class="btn btn-secondary">
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                        <path d="M7 2V12M2 7H12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                      </svg>
+                      Add guardrail
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Preview Panel -->
+              <div class="preview-panel">
+                <div class="preview-header">
+                  <div class="preview-header-left">
+                    <svg class="preview-close" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    <span class="preview-title">Preview</span>
+                  </div>
+                  <button class="preview-new-chat">New Chat</button>
+                </div>
+
+                <div class="preview-body">
+                  <!-- Empty state - chat messages will appear here -->
+                </div>
+
+                <div class="preview-input-area">
+                  <div class="preview-input-wrapper">
+                    <input type="text" class="preview-input" placeholder="Ask your agent">
+                    <button class="preview-send">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Normal Mode Content -->
+          <div class="normal-mode-content" id="my-normal-mode-content">
+            <!-- Tabs -->
+            <div class="computer-tabs">
+              <button class="computer-tab active" data-tab="my-capabilities">Capabilities</button>
+              <button class="computer-tab" data-tab="my-guardrails">Guardrails</button>
+            </div>
+
+            <!-- Capabilities Tab Content -->
+            <div id="tab-my-capabilities" class="computer-tab-content active">
+              <!-- Toolbar -->
+              <div class="table-toolbar">
+                <div class="toolbar-left">
+                  <button class="btn btn-ghost btn-icon" title="Search" onclick="toggleMySearch()">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/>
+                      <path d="M11 11L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                  </button>
+                  <button class="btn btn-ghost btn-icon" title="Add Capability" onclick="openMyMarketplace()">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                  </button>
+                  <button class="btn btn-ghost btn-sm">Clear</button>
+                </div>
+                <div class="toolbar-search" id="my-toolbar-search" style="display: none;">
+                  <input type="text" class="input" placeholder="Search capabilities..." style="width: 240px; height: 32px;">
+                </div>
+              </div>
+
+              <!-- Capabilities Table -->
+              <div class="capabilities-table">
+                <div class="table-header-row">
+                  <div class="table-col col-name">Name</div>
+                  <div class="table-col col-status">Status</div>
+                  <div class="table-col col-type">Type</div>
+                  <div class="table-col col-actions"></div>
+                </div>
+
+                <div class="table-body">
+                  <div class="table-row">
+                    <div class="table-col col-name">
+                      <svg class="capability-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      </svg>
+                      <span>WebSearch</span>
+                    </div>
+                    <div class="table-col col-status"><span class="status-text">Active</span></div>
+                    <div class="table-col col-type">Tool</div>
+                    <div class="table-col col-actions">
+                      <button class="btn btn-ghost btn-icon btn-sm">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="4" r="1" fill="currentColor"/><circle cx="8" cy="8" r="1" fill="currentColor"/><circle cx="8" cy="12" r="1" fill="currentColor"/></svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="table-row">
+                    <div class="table-col col-name">
+                      <svg class="capability-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      </svg>
+                      <span>ArticleSearch</span>
+                    </div>
+                    <div class="table-col col-status"><span class="status-text">Active</span></div>
+                    <div class="table-col col-type">Tool</div>
+                    <div class="table-col col-actions">
+                      <button class="btn btn-ghost btn-icon btn-sm">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="4" r="1" fill="currentColor"/><circle cx="8" cy="8" r="1" fill="currentColor"/><circle cx="8" cy="12" r="1" fill="currentColor"/></svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="table-row">
+                    <div class="table-col col-name">
+                      <svg class="capability-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      </svg>
+                      <span>CreateIssue</span>
+                    </div>
+                    <div class="table-col col-status"><span class="status-text">Active</span></div>
+                    <div class="table-col col-type">Tool</div>
+                    <div class="table-col col-actions">
+                      <button class="btn btn-ghost btn-icon btn-sm">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="4" r="1" fill="currentColor"/><circle cx="8" cy="8" r="1" fill="currentColor"/><circle cx="8" cy="12" r="1" fill="currentColor"/></svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="table-row">
+                    <div class="table-col col-name">
+                      <svg class="capability-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      </svg>
+                      <span>HybridSearch</span>
+                    </div>
+                    <div class="table-col col-status"><span class="status-text">Active</span></div>
+                    <div class="table-col col-type">Tool</div>
+                    <div class="table-col col-actions">
+                      <button class="btn btn-ghost btn-icon btn-sm">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="4" r="1" fill="currentColor"/><circle cx="8" cy="8" r="1" fill="currentColor"/><circle cx="8" cy="12" r="1" fill="currentColor"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Guardrails Tab Content -->
+            <div id="tab-my-guardrails" class="computer-tab-content">
+              <div class="table-toolbar">
+                <div class="toolbar-left">
+                  <button class="btn btn-ghost btn-icon" title="Search">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/>
+                      <path d="M11 11L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                  </button>
+                  <button class="btn btn-ghost btn-icon" title="Add Guardrail">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                  </button>
+                  <button class="btn btn-ghost btn-sm">Clear</button>
+                </div>
+              </div>
+
+              <div class="empty-state">
+                <svg width="48" height="48" viewBox="0 0 48 48" fill="none" style="color: var(--color-text-tertiary); margin-bottom: 16px;">
+                  <path d="M24 6L6 14V22C6 33.1 13.84 43.48 24 46C34.16 43.48 42 33.1 42 22V14L24 6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M18 24L22 28L30 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="empty-state-title">No guardrails configured</div>
+                <div class="empty-state-description">Add guardrails to control agent behavior and ensure compliance.</div>
+                <button class="btn btn-primary mt-4">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  Add Guardrail
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Memory Section -->
+        <section id="section-memory" class="settings-section">
+          <h2 class="page-title">Memory</h2>
+          <p class="page-description">Manage your personal memory and stored preferences.</p>
+
+          <div class="settings-group">
+            <h3 class="settings-group-title">Saved Memories</h3>
+            <p class="settings-group-description">Things the assistant remembers about you.</p>
+
+            <div class="memory-item">
+              <div class="memory-icon">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M2 14C2 11.24 4.69 9 8 9C11.31 9 14 11.24 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="memory-content">
+                <div class="memory-text">Prefers dark mode for all interfaces</div>
+                <div class="memory-meta">Added 2 weeks ago</div>
+              </div>
+              <div class="memory-actions">
+                <button class="btn btn-ghost btn-icon btn-sm">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M3 3L11 11M11 3L3 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="memory-item">
+              <div class="memory-icon">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M5 4L2 8L5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M11 4L14 8L11 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M9 2L7 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="memory-content">
+                <div class="memory-text">Primary programming language is TypeScript</div>
+                <div class="memory-meta">Added 1 month ago</div>
+              </div>
+              <div class="memory-actions">
+                <button class="btn btn-ghost btn-icon btn-sm">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M3 3L11 11M11 3L3 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="memory-item">
+              <div class="memory-icon">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <rect x="2" y="3" width="12" height="10" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M2 5L8 9L14 5" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <div class="memory-content">
+                <div class="memory-text">Timezone is IST (UTC+5:30)</div>
+                <div class="memory-meta">Added 1 month ago</div>
+              </div>
+              <div class="memory-actions">
+                <button class="btn btn-ghost btn-icon btn-sm">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path d="M3 3L11 11M11 3L3 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <button class="btn btn-secondary mt-4">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              Add Memory
+            </button>
+          </div>
+
+          <div class="settings-group">
+            <h3 class="settings-group-title">Memory Settings</h3>
+            <p class="settings-group-description">Control how memories are stored and used.</p>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <div class="setting-label">Enable Memory</div>
+                <div class="setting-description">Allow the assistant to remember information</div>
+              </div>
+              <div class="setting-control">
+                <label class="toggle">
+                  <input type="checkbox" class="toggle-input" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <div class="setting-label">Auto-learn</div>
+                <div class="setting-description">Automatically learn preferences from conversations</div>
+              </div>
+              <div class="setting-control">
+                <label class="toggle">
+                  <input type="checkbox" class="toggle-input">
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <button class="btn btn-danger">Clear All Memories</button>
+          </div>
+        </section>
+
+        <!-- Agent Studio Section -->
+        <section id="section-agent-studio" class="settings-section agent-studio-page">
+          <!-- Hero Section -->
+          <div class="agent-hero">
+            <h1 class="agent-hero-title">Build. Test. Deploy. Observe.</h1>
+            <p class="agent-hero-desc">Welcome to Agent Studio. Explore agents ready-made to be deployed. Or create your own in minutes (no coding needed).</p>
+            <div class="agent-hero-actions">
+              <button class="btn btn-primary">Create agent</button>
+              <button class="btn btn-secondary">Browse templates</button>
+            </div>
+          </div>
+
+          <!-- Toolbar -->
+          <div class="agent-toolbar">
+            <div class="agent-tabs">
+              <button class="agent-tab active">All</button>
+              <button class="agent-tab">Created by me</button>
+              <button class="agent-tab">Shared with me</button>
+              <button class="agent-tab">Archived</button>
+            </div>
+            <div class="agent-toolbar-actions">
+              <div class="view-toggle">
+                <button class="view-btn active" title="Grid view">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                    <rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                    <rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                    <rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                  </svg>
+                </button>
+                <button class="view-btn" title="List view">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M2 4H14M2 8H14M2 12H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </button>
+              </div>
+              <button class="btn btn-ghost btn-icon" title="Filter">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M2 4H14M4 8H12M6 12H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </button>
+              <button class="btn btn-ghost btn-icon" title="Search">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M11 11L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Agent Cards Grid -->
+          <div class="agent-cards-grid">
+            <div class="agent-card">
+              <div class="agent-card-header agent-card-blue">
+                <span class="agent-card-code">C0—S0</span>
+                <div class="agent-card-avatar">
+                  <img src="https://i.pravatar.cc/32?img=1" alt="Avatar">
+                </div>
+              </div>
+              <div class="agent-card-body">
+                <h3 class="agent-card-title">Sales agent</h3>
+                <p class="agent-card-desc">Designed to help manage sales processes and maximise customer engagement.</p>
+              </div>
+              <div class="agent-card-footer">
+                <span class="agent-card-status">Draft</span>
+                <span class="agent-card-time">Edited just now</span>
+              </div>
+            </div>
+
+            <div class="agent-card">
+              <div class="agent-card-header agent-card-yellow">
+                <span class="agent-card-code">IT—T2</span>
+                <div class="agent-card-avatar">
+                  <img src="https://i.pravatar.cc/32?img=2" alt="Avatar">
+                </div>
+              </div>
+              <div class="agent-card-body">
+                <h3 class="agent-card-title">IT support agent</h3>
+                <p class="agent-card-desc">Designed to help manage sales processes and maximise customer engagement.</p>
+              </div>
+              <div class="agent-card-footer">
+                <span class="agent-card-status">Draft</span>
+                <span class="agent-card-time">Edited just now</span>
+              </div>
+            </div>
+
+            <div class="agent-card">
+              <div class="agent-card-header agent-card-pink">
+                <span class="agent-card-code">HR—01</span>
+                <div class="agent-card-avatar">
+                  <img src="https://i.pravatar.cc/32?img=3" alt="Avatar">
+                </div>
+              </div>
+              <div class="agent-card-body">
+                <h3 class="agent-card-title">HR agent</h3>
+                <p class="agent-card-desc">Designed to help manage sales processes and maximise customer engagement.</p>
+              </div>
+              <div class="agent-card-footer">
+                <span class="agent-card-status">Draft</span>
+                <span class="agent-card-time">Edited just now</span>
+              </div>
+            </div>
+
+            <div class="agent-card">
+              <div class="agent-card-header agent-card-green">
+                <span class="agent-card-code">CS—03</span>
+                <div class="agent-card-avatar">
+                  <img src="https://i.pravatar.cc/32?img=4" alt="Avatar">
+                </div>
+              </div>
+              <div class="agent-card-body">
+                <h3 class="agent-card-title">Customer support</h3>
+                <p class="agent-card-desc">Handles customer inquiries and resolves issues quickly and efficiently.</p>
+              </div>
+              <div class="agent-card-footer">
+                <span class="agent-card-status">Active</span>
+                <span class="agent-card-time">Edited 2 days ago</span>
+              </div>
+            </div>
+
+            <div class="agent-card">
+              <div class="agent-card-header agent-card-purple">
+                <span class="agent-card-code">MK—07</span>
+                <div class="agent-card-avatar">
+                  <img src="https://i.pravatar.cc/32?img=5" alt="Avatar">
+                </div>
+              </div>
+              <div class="agent-card-body">
+                <h3 class="agent-card-title">Marketing agent</h3>
+                <p class="agent-card-desc">Creates and manages marketing campaigns across multiple channels.</p>
+              </div>
+              <div class="agent-card-footer">
+                <span class="agent-card-status">Draft</span>
+                <span class="agent-card-time">Edited 1 week ago</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Marketplace Modal -->
+  <div class="modal-backdrop" id="marketplace-modal">
+    <div class="marketplace-modal">
+      <div class="modal-header">
+        <h2 class="modal-title">Marketplace</h2>
+        <button class="btn btn-ghost btn-icon" onclick="closeMarketplace()">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="marketplace-search">
+          <svg class="marketplace-search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M11 11L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <input type="text" class="input" placeholder="Search">
+        </div>
+
+        <div class="marketplace-tabs">
+          <button class="marketplace-tab active">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <rect x="1" y="1" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="8" y="1" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="1" y="8" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="8" y="8" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            Tools
+          </button>
+          <button class="marketplace-tab">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="7" cy="7" r="2" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            MCP Servers
+          </button>
+          <button class="marketplace-tab">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M1 3H5M9 3H13M1 7H5M9 7H13M1 11H5M9 11H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M5 3L9 7L5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Workflows
+          </button>
+        </div>
+
+        <div class="marketplace-grid">
+          <div class="marketplace-card">
+            <svg class="marketplace-card-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <div class="marketplace-card-title">Get Stream ID from Part ID</div>
+            <div class="marketplace-card-description">Get the stream ID from a part ID by traversing the hierarchy</div>
+            <button class="btn btn-secondary btn-sm" onclick="showAddCapabilityModal('Get Stream ID from Part ID', 'Get the stream ID from a part ID by traversing the hierarchy')">Add to agent</button>
+          </div>
+
+          <div class="marketplace-card">
+            <svg class="marketplace-card-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <div class="marketplace-card-title">Get Parent Part</div>
+            <div class="marketplace-card-description">Get the parent part of a given part ID</div>
+            <button class="btn btn-secondary btn-sm" onclick="showAddCapabilityModal('Get Parent Part', 'Get the parent part of a given part ID')">Add to agent</button>
+          </div>
+
+          <div class="marketplace-card">
+            <svg class="marketplace-card-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <div class="marketplace-card-title">Get Current On-Call By Part</div>
+            <div class="marketplace-card-description">Get the current on-call members for a part</div>
+            <button class="btn btn-secondary btn-sm" onclick="showAddCapabilityModal('Get Current On-Call By Part', 'Get the current on-call members for a part')">Add to agent</button>
+          </div>
+
+          <div class="marketplace-card">
+            <svg class="marketplace-card-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <div class="marketplace-card-title">Get Current On-Call By Stream</div>
+            <div class="marketplace-card-description">Get the current on-call members for a stream</div>
+            <button class="btn btn-secondary btn-sm" onclick="showAddCapabilityModal('Get Current On-Call By Stream', 'Get the current on-call members for a stream')">Add to agent</button>
+          </div>
+
+          <div class="marketplace-card">
+            <svg class="marketplace-card-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <div class="marketplace-card-title">Web Search</div>
+            <div class="marketplace-card-description">Calls a web search API with a query and returns results. Use this tool to search the web.</div>
+            <button class="btn btn-secondary btn-sm" onclick="showAddCapabilityModal('Web Search', 'Calls a web search API with a query and returns results')">Add to agent</button>
+          </div>
+
+          <div class="marketplace-card">
+            <svg class="marketplace-card-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <div class="marketplace-card-title">Article Search</div>
+            <div class="marketplace-card-description">Searches the article knowledge base.</div>
+            <button class="btn btn-secondary btn-sm" onclick="showAddCapabilityModal('Article Search', 'Searches the article knowledge base')">Add to agent</button>
+          </div>
+
+          <div class="marketplace-card">
+            <svg class="marketplace-card-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <div class="marketplace-card-title">Hybrid Search</div>
+            <div class="marketplace-card-description">This tool has two functions (Performing search to get IDs and fetching details)</div>
+            <button class="btn btn-secondary btn-sm" onclick="showAddCapabilityModal('Hybrid Search', 'Performs search and fetches details')">Add to agent</button>
+          </div>
+
+          <div class="marketplace-card">
+            <svg class="marketplace-card-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <div class="marketplace-card-title">Fetch Object Context</div>
+            <div class="marketplace-card-description">You need to use this tool to fetch full object details. You can use a DevRev ID.</div>
+            <button class="btn btn-secondary btn-sm" onclick="showAddCapabilityModal('Fetch Object Context', 'Fetches full object details using DevRev ID')">Add to agent</button>
+          </div>
+
+          <div class="marketplace-card">
+            <svg class="marketplace-card-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <div class="marketplace-card-title">Execute SQL</div>
+            <div class="marketplace-card-description">You need to use this tool to execute any SQL on the system datasets.</div>
+            <button class="btn btn-secondary btn-sm" onclick="showAddCapabilityModal('Execute SQL', 'Executes SQL queries on system datasets')">Add to agent</button>
+          </div>
+
+          <div class="marketplace-card">
+            <svg class="marketplace-card-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <div class="marketplace-card-title">NL to SQL</div>
+            <div class="marketplace-card-description">Converts a natural language query to a SQL query or validates an existing query.</div>
+            <button class="btn btn-secondary btn-sm" onclick="showAddCapabilityModal('NL to SQL', 'Converts natural language to SQL queries')">Add to agent</button>
+          </div>
+
+          <div class="marketplace-card">
+            <svg class="marketplace-card-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <div class="marketplace-card-title">Get Node Schema</div>
+            <div class="marketplace-card-description">Gets the details and relationships associated with a given dataset ID.</div>
+            <button class="btn btn-secondary btn-sm" onclick="showAddCapabilityModal('Get Node Schema', 'Gets schema details for a dataset')">Add to agent</button>
+          </div>
+
+          <div class="marketplace-card">
+            <svg class="marketplace-card-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <div class="marketplace-card-title">Get KG Schema</div>
+            <div class="marketplace-card-description">Gets the full knowledge graph schema for the organization.</div>
+            <button class="btn btn-secondary btn-sm" onclick="showAddCapabilityModal('Get KG Schema', 'Gets the full knowledge graph schema')">Add to agent</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Personal Marketplace Modal (My Computer) -->
+  <div class="modal-backdrop" id="my-marketplace-modal">
+    <div class="marketplace-modal">
+      <div class="modal-header">
+        <h2 class="modal-title">Marketplace</h2>
+        <button class="btn btn-ghost btn-icon" onclick="closeMyMarketplace()">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="marketplace-search">
+          <svg class="marketplace-search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M11 11L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <input type="text" class="input" placeholder="Search">
+        </div>
+
+        <div class="marketplace-tabs">
+          <button class="marketplace-tab active">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <rect x="1" y="1" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="8" y="1" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="1" y="8" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="8" y="8" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            Tools
+          </button>
+          <button class="marketplace-tab">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="7" cy="7" r="2" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            MCP Servers
+          </button>
+          <button class="marketplace-tab">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M1 3H5M9 3H13M1 7H5M9 7H13M1 11H5M9 11H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M5 3L9 7L5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Workflows
+          </button>
+        </div>
+
+        <div class="marketplace-grid">
+          <div class="marketplace-card">
+            <svg class="marketplace-card-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <div class="marketplace-card-title">Get Stream ID from Part ID</div>
+            <div class="marketplace-card-description">Get the stream ID from a part ID by traversing the hierarchy</div>
+            <button class="btn btn-secondary btn-sm" onclick="addMyCapability('Get Stream ID from Part ID')">Add</button>
+          </div>
+
+          <div class="marketplace-card">
+            <svg class="marketplace-card-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <div class="marketplace-card-title">Get Parent Part</div>
+            <div class="marketplace-card-description">Get the parent part of a given part ID</div>
+            <button class="btn btn-secondary btn-sm" onclick="addMyCapability('Get Parent Part')">Add</button>
+          </div>
+
+          <div class="marketplace-card">
+            <svg class="marketplace-card-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <div class="marketplace-card-title">Web Search</div>
+            <div class="marketplace-card-description">Calls a web search API with a query and returns results. Use this tool to search the web.</div>
+            <button class="btn btn-secondary btn-sm" onclick="addMyCapability('Web Search')">Add</button>
+          </div>
+
+          <div class="marketplace-card">
+            <svg class="marketplace-card-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <div class="marketplace-card-title">Article Search</div>
+            <div class="marketplace-card-description">Searches the article knowledge base.</div>
+            <button class="btn btn-secondary btn-sm" onclick="addMyCapability('Article Search')">Add</button>
+          </div>
+
+          <div class="marketplace-card">
+            <svg class="marketplace-card-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <div class="marketplace-card-title">Hybrid Search</div>
+            <div class="marketplace-card-description">This tool has two functions (Performing search to get IDs and fetching details)</div>
+            <button class="btn btn-secondary btn-sm" onclick="addMyCapability('Hybrid Search')">Add</button>
+          </div>
+
+          <div class="marketplace-card">
+            <svg class="marketplace-card-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <div class="marketplace-card-title">Execute SQL</div>
+            <div class="marketplace-card-description">You need to use this tool to execute any SQL on the system datasets.</div>
+            <button class="btn btn-secondary btn-sm" onclick="addMyCapability('Execute SQL')">Add</button>
+          </div>
+
+          <div class="marketplace-card">
+            <svg class="marketplace-card-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <div class="marketplace-card-title">NL to SQL</div>
+            <div class="marketplace-card-description">Converts a natural language query to a SQL query or validates an existing query.</div>
+            <button class="btn btn-secondary btn-sm" onclick="addMyCapability('NL to SQL')">Add</button>
+          </div>
+
+          <div class="marketplace-card">
+            <svg class="marketplace-card-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <div class="marketplace-card-title">Fetch Object Context</div>
+            <div class="marketplace-card-description">You need to use this tool to fetch full object details. You can use a DevRev ID.</div>
+            <button class="btn btn-secondary btn-sm" onclick="addMyCapability('Fetch Object Context')">Add</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Capability Modal -->
+  <div class="modal-backdrop" id="add-capability-modal">
+    <div class="add-capability-modal">
+      <div class="modal-header">
+        <h2 class="modal-title">Add Capability</h2>
+        <button class="btn btn-ghost btn-icon" onclick="closeAddCapabilityModal()">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="add-capability-content">
+        <div class="capability-preview">
+          <div class="capability-preview-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <rect x="2" y="2" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="12" y="2" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="2" y="12" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="12" y="12" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="capability-preview-info">
+            <div class="capability-preview-title" id="capability-name">Web Search</div>
+            <div class="capability-preview-desc" id="capability-desc">Calls a web search API with a query</div>
+          </div>
+        </div>
+
+        <div class="add-options">
+          <label class="add-option selected" onclick="selectOption(this)">
+            <input type="radio" name="add-option" class="radio-input add-option-radio" checked>
+            <div class="add-option-content">
+              <div class="add-option-title">Enforce for whole org</div>
+              <div class="add-option-desc">This capability will be automatically enabled for all agents in the organization.</div>
+            </div>
+          </label>
+
+          <label class="add-option" onclick="selectOption(this)">
+            <input type="radio" name="add-option" class="radio-input add-option-radio">
+            <div class="add-option-content">
+              <div class="add-option-title">Make available for all</div>
+              <div class="add-option-desc">This capability will be available but agents can choose to enable or disable it.</div>
+            </div>
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeAddCapabilityModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="addCapability()">Add Capability</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Section navigation
+    function showSection(sectionId) {
+      // Hide all sections
+      document.querySelectorAll('.settings-section').forEach(section => {
+        section.classList.remove('active');
+      });
+
+      // Show selected section
+      const targetSection = document.getElementById(`section-${sectionId}`);
+      if (targetSection) {
+        targetSection.classList.add('active');
+      }
+
+      // Update nav items
+      document.querySelectorAll('.nav-item').forEach(item => {
+        item.classList.remove('active');
+        if (item.getAttribute('data-section') === sectionId) {
+          item.classList.add('active');
+        }
+      });
+
+      // Update breadcrumb
+      const breadcrumb = document.getElementById('breadcrumb-current');
+      const sectionNames = {
+        'computer': 'Computer',
+        'security': 'Security',
+        'org-details': 'Org Details',
+        'my-computer': 'My Computer',
+        'memory': 'Memory',
+        'agent-studio': 'Agent Studio'
+      };
+      if (breadcrumb && sectionNames[sectionId]) {
+        breadcrumb.textContent = sectionNames[sectionId];
+      }
+
+      // Handle wide layout for Agent Studio
+      const settingsContent = document.querySelector('.settings-content');
+      if (sectionId === 'agent-studio') {
+        settingsContent.classList.add('wide-layout');
+      } else {
+        settingsContent.classList.remove('wide-layout');
+      }
+    }
+
+    // Handle initial hash
+    if (window.location.hash) {
+      const section = window.location.hash.slice(1);
+      showSection(section);
+    }
+
+    // Pro Mode toggle
+    function toggleProMode() {
+      const isProMode = document.getElementById('pro-mode-toggle').checked;
+      const agentStudio = document.getElementById('agent-studio');
+      const normalContent = document.getElementById('normal-mode-content');
+      const settingsContent = document.querySelector('.settings-content');
+
+      if (isProMode) {
+        agentStudio.classList.add('active');
+        normalContent.classList.add('hidden');
+        settingsContent.classList.add('pro-mode-active');
+      } else {
+        agentStudio.classList.remove('active');
+        normalContent.classList.remove('hidden');
+        settingsContent.classList.remove('pro-mode-active');
+      }
+    }
+
+    // Studio tabs switching
+    document.querySelectorAll('.studio-tab').forEach(tab => {
+      tab.addEventListener('click', function() {
+        document.querySelectorAll('.studio-tab').forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    // Computer tabs switching
+    document.querySelectorAll('.computer-tab').forEach(tab => {
+      tab.addEventListener('click', function() {
+        const tabName = this.getAttribute('data-tab');
+
+        // Update tab buttons
+        document.querySelectorAll('.computer-tab').forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
+
+        // Update tab content
+        document.querySelectorAll('.computer-tab-content').forEach(content => {
+          content.classList.remove('active');
+        });
+        document.getElementById(`tab-${tabName}`).classList.add('active');
+      });
+    });
+
+    // Marketplace tabs switching
+    document.querySelectorAll('.marketplace-tab').forEach(tab => {
+      tab.addEventListener('click', function() {
+        document.querySelectorAll('.marketplace-tab').forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    // Toggle search in toolbar
+    function toggleSearch() {
+      const searchBar = document.getElementById('toolbar-search');
+      if (searchBar.style.display === 'none') {
+        searchBar.style.display = 'block';
+        searchBar.querySelector('input').focus();
+      } else {
+        searchBar.style.display = 'none';
+      }
+    }
+
+    // Open marketplace modal
+    function openMarketplace() {
+      document.getElementById('marketplace-modal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // Close marketplace modal
+    function closeMarketplace() {
+      document.getElementById('marketplace-modal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // Show add capability modal
+    function showAddCapabilityModal(name, description) {
+      document.getElementById('capability-name').textContent = name;
+      document.getElementById('capability-desc').textContent = description;
+
+      // Reset option selection
+      document.querySelectorAll('.add-option').forEach((opt, index) => {
+        if (index === 0) {
+          opt.classList.add('selected');
+          opt.querySelector('input').checked = true;
+        } else {
+          opt.classList.remove('selected');
+          opt.querySelector('input').checked = false;
+        }
+      });
+
+      document.getElementById('add-capability-modal').classList.add('active');
+    }
+
+    // Close add capability modal
+    function closeAddCapabilityModal() {
+      document.getElementById('add-capability-modal').classList.remove('active');
+    }
+
+    // Select option in add capability modal
+    function selectOption(element) {
+      document.querySelectorAll('.add-option').forEach(opt => {
+        opt.classList.remove('selected');
+      });
+      element.classList.add('selected');
+    }
+
+    // Add capability action
+    function addCapability() {
+      const capabilityName = document.getElementById('capability-name').textContent;
+      const selectedOption = document.querySelector('.add-option.selected .add-option-title').textContent;
+
+      // Here you would typically make an API call to add the capability
+      console.log(`Adding capability: ${capabilityName}`);
+      console.log(`Option: ${selectedOption}`);
+
+      // Close both modals
+      closeAddCapabilityModal();
+      closeMarketplace();
+
+      // Show a success message (you could use a toast notification here)
+      alert(`${capabilityName} has been added successfully!`);
+    }
+
+    // Close modals on backdrop click
+    document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+      backdrop.addEventListener('click', function(e) {
+        if (e.target === this) {
+          if (this.id === 'marketplace-modal') {
+            closeMarketplace();
+          } else if (this.id === 'add-capability-modal') {
+            closeAddCapabilityModal();
+          }
+        }
+      });
+    });
+
+    // Close modals on Escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        if (document.getElementById('add-capability-modal').classList.contains('active')) {
+          closeAddCapabilityModal();
+        } else if (document.getElementById('marketplace-modal').classList.contains('active')) {
+          closeMarketplace();
+        } else if (document.getElementById('my-marketplace-modal').classList.contains('active')) {
+          closeMyMarketplace();
+        }
+      }
+    });
+
+    // My Computer Pro Mode toggle
+    function toggleMyProMode() {
+      const isProMode = document.getElementById('my-pro-mode-toggle').checked;
+      const agentStudio = document.getElementById('my-agent-studio');
+      const normalContent = document.getElementById('my-normal-mode-content');
+      const settingsContent = document.querySelector('.settings-content');
+
+      if (isProMode) {
+        agentStudio.classList.add('active');
+        normalContent.classList.add('hidden');
+        settingsContent.classList.add('pro-mode-active');
+      } else {
+        agentStudio.classList.remove('active');
+        normalContent.classList.remove('hidden');
+        settingsContent.classList.remove('pro-mode-active');
+      }
+    }
+
+    // My Computer search toggle
+    function toggleMySearch() {
+      const searchBar = document.getElementById('my-toolbar-search');
+      if (searchBar.style.display === 'none') {
+        searchBar.style.display = 'block';
+        searchBar.querySelector('input').focus();
+      } else {
+        searchBar.style.display = 'none';
+      }
+    }
+
+    // Open My Marketplace modal
+    function openMyMarketplace() {
+      document.getElementById('my-marketplace-modal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // Close My Marketplace modal
+    function closeMyMarketplace() {
+      document.getElementById('my-marketplace-modal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // Add capability directly (no org options)
+    function addMyCapability(name) {
+      console.log(`Adding capability to my computer: ${name}`);
+      closeMyMarketplace();
+      alert(`${name} has been added to your computer!`);
+    }
+
+    // My Computer tabs switching
+    document.querySelectorAll('[data-tab^="my-"]').forEach(tab => {
+      tab.addEventListener('click', function() {
+        const tabName = this.getAttribute('data-tab');
+        const section = this.closest('.settings-section');
+
+        // Update tab buttons within this section
+        section.querySelectorAll('.computer-tab').forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
+
+        // Update tab content within this section
+        section.querySelectorAll('.computer-tab-content').forEach(content => {
+          content.classList.remove('active');
+        });
+        document.getElementById(`tab-${tabName}`).classList.add('active');
+      });
+    });
+
+    // Close My Marketplace on backdrop click
+    document.getElementById('my-marketplace-modal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeMyMarketplace();
+      }
+    });
+
+    // Agent Studio tabs
+    document.querySelectorAll('.agent-tab').forEach(tab => {
+      tab.addEventListener('click', function() {
+        document.querySelectorAll('.agent-tab').forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    // View toggle (grid/list)
+    document.querySelectorAll('.view-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

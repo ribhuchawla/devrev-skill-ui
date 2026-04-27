@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Twenty - Settings</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-content">
+        <!-- Workspace Menu -->
+        <div class="workspace-menu">
+          <div class="workspace-icon">T</div>
+          <span class="workspace-name">Twenty</span>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="nav-menu">
+          <div class="nav-section">
+            <span class="nav-section-title">User</span>
+            <a href="#profile" class="nav-item active" data-section="profile">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M2 14C2 11.2386 4.68629 9 8 9C11.3137 9 14 11.2386 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <span>Profile</span>
+            </a>
+            <a href="#experience" class="nav-item" data-section="experience">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <rect x="2" y="2" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M2 6H14" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M6 6V14" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              <span>Experience</span>
+            </a>
+            <a href="#accounts" class="nav-item" data-section="accounts">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M8 2L14 5V11L8 14L2 11V5L8 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
+              <span>Accounts</span>
+            </a>
+          </div>
+
+          <div class="nav-section">
+            <span class="nav-section-title">Workspace</span>
+            <a href="#general" class="nav-item" data-section="general">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M8 2V4M8 12V14M2 8H4M12 8H14M3.76 3.76L5.17 5.17M10.83 10.83L12.24 12.24M3.76 12.24L5.17 10.83M10.83 5.17L12.24 3.76" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <span>General</span>
+            </a>
+            <a href="#members" class="nav-item" data-section="members">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <circle cx="6" cy="5" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="11" cy="6" r="2" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M1 13C1 10.7909 3.23858 9 6 9C7.12 9 8.16 9.27 9 9.73" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M9 13C9 11.34 10.12 10 11.5 10C12.88 10 14 11.34 14 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <span>Members</span>
+            </a>
+            <a href="#roles" class="nav-item" data-section="roles">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <rect x="2" y="3" width="12" height="10" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M5 7H11M5 10H9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <span>Roles</span>
+            </a>
+            <a href="#billing" class="nav-item" data-section="billing">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <rect x="2" y="3" width="12" height="10" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M2 6H14" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M5 10H7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <span>Billing</span>
+            </a>
+          </div>
+
+          <div class="nav-section">
+            <span class="nav-section-title">Data</span>
+            <a href="#data-model" class="nav-item" data-section="data-model">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <ellipse cx="8" cy="4" rx="5" ry="2" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M3 4V12C3 13.1 5.24 14 8 14C10.76 14 13 13.1 13 12V4" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M3 8C3 9.1 5.24 10 8 10C10.76 10 13 9.1 13 8" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              <span>Data Model</span>
+            </a>
+            <a href="#feature-flags" class="nav-item" data-section="feature-flags">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M3 2V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M3 3H11L9 6L11 9H3" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
+              <span>Feature Flags</span>
+            </a>
+          </div>
+
+          <div class="nav-section">
+            <span class="nav-section-title">Integrations</span>
+            <a href="#emails-calendar" class="nav-item" data-section="emails-calendar">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <rect x="2" y="3" width="12" height="10" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M2 5L8 9L14 5" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              <span>Emails & Calendar</span>
+            </a>
+            <a href="#applications" class="nav-item" data-section="applications">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                <rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              <span>Applications</span>
+            </a>
+          </div>
+
+          <div class="nav-section">
+            <span class="nav-section-title">Developers</span>
+            <a href="#apis" class="nav-item" data-section="apis">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M5 4L2 8L5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M11 4L14 8L11 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9 2L7 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <span>APIs & Keys</span>
+            </a>
+            <a href="#webhooks" class="nav-item" data-section="webhooks">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <circle cx="4" cy="4" r="2" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="12" cy="8" r="2" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="4" cy="12" r="2" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M6 4H10M6 12H10L10 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <span>Webhooks</span>
+            </a>
+            <a href="#security" class="nav-item" data-section="security">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M8 2L3 4V7C3 10.31 5.13 13.36 8 14C10.87 13.36 13 10.31 13 7V4L8 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M6 8L7.5 9.5L10 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Security</span>
+            </a>
+          </div>
+        </nav>
+
+        <!-- Advanced Mode Toggle -->
+        <div class="advanced-toggle">
+          <span>Advanced mode</span>
+          <label class="toggle">
+            <input type="checkbox" id="advancedMode">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Breadcrumb -->
+      <div class="breadcrumb">
+        <span class="breadcrumb-item">Settings</span>
+        <svg class="breadcrumb-separator" width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="breadcrumb-item current" id="currentSection">Profile</span>
+      </div>
+
+      <!-- Content Container -->
+      <div class="content-container">
+        <!-- Profile Section -->
+        <section id="profile-section" class="settings-section active">
+          <h1 class="page-title">Profile</h1>
+
+          <div class="settings-block">
+            <div class="subsection-header">
+              <h2>Picture</h2>
+            </div>
+            <div class="avatar-upload">
+              <div class="avatar-preview">
+                <span>JS</span>
+              </div>
+              <button class="btn btn-secondary">Upload</button>
+            </div>
+          </div>
+
+          <div class="settings-block">
+            <div class="subsection-header">
+              <h2>Name</h2>
+              <p class="subsection-description">Your name as it will be displayed</p>
+            </div>
+            <div class="input-group">
+              <div class="input-row">
+                <div class="input-field">
+                  <label>First Name</label>
+                  <input type="text" value="John" placeholder="First name">
+                </div>
+                <div class="input-field">
+                  <label>Last Name</label>
+                  <input type="text" value="Smith" placeholder="Last name">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-block">
+            <div class="subsection-header">
+              <h2>Email</h2>
+              <p class="subsection-description">The email associated with your account</p>
+            </div>
+            <div class="input-field">
+              <input type="email" value="john.smith@example.com" placeholder="Email address">
+            </div>
+          </div>
+
+          <div class="settings-block">
+            <div class="subsection-header">
+              <h2>Timezone</h2>
+              <p class="subsection-description">Used for calendar and scheduling features</p>
+            </div>
+            <div class="select-field">
+              <select>
+                <option>(UTC-08:00) Pacific Time</option>
+                <option>(UTC-05:00) Eastern Time</option>
+                <option>(UTC+00:00) UTC</option>
+                <option>(UTC+01:00) Central European Time</option>
+                <option selected>(UTC+05:30) India Standard Time</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="settings-block">
+            <div class="subsection-header">
+              <h2>Date Format</h2>
+              <p class="subsection-description">How dates will be displayed throughout the application</p>
+            </div>
+            <div class="radio-group">
+              <label class="radio-option">
+                <input type="radio" name="dateFormat" value="mdy" checked>
+                <span class="radio-label">Month/Day/Year (12/31/2024)</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="dateFormat" value="dmy">
+                <span class="radio-label">Day/Month/Year (31/12/2024)</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="dateFormat" value="ymd">
+                <span class="radio-label">Year/Month/Day (2024/12/31)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="settings-block">
+            <div class="subsection-header">
+              <h2>Time Format</h2>
+              <p class="subsection-description">Choose 12 or 24 hour time format</p>
+            </div>
+            <div class="radio-group horizontal">
+              <label class="radio-option">
+                <input type="radio" name="timeFormat" value="12h" checked>
+                <span class="radio-label">12 Hour</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="timeFormat" value="24h">
+                <span class="radio-label">24 Hour</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="navigation-card" onclick="navigateToSection('accounts')">
+            <div class="navigation-card-content">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M8 2L14 5V11L8 14L2 11V5L8 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
+              <div class="navigation-card-text">
+                <span class="navigation-card-title">Connected Accounts</span>
+                <span class="navigation-card-description">Manage your connected services</span>
+              </div>
+            </div>
+            <svg class="navigation-card-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience-section" class="settings-section">
+          <h1 class="page-title">Experience</h1>
+
+          <div class="settings-block">
+            <div class="subsection-header">
+              <h2>Appearance</h2>
+              <p class="subsection-description">Choose your preferred theme</p>
+            </div>
+            <div class="theme-options">
+              <label class="theme-option">
+                <input type="radio" name="theme" value="light" checked>
+                <div class="theme-preview light">
+                  <div class="theme-preview-sidebar"></div>
+                  <div class="theme-preview-content"></div>
+                </div>
+                <span>Light</span>
+              </label>
+              <label class="theme-option">
+                <input type="radio" name="theme" value="dark">
+                <div class="theme-preview dark">
+                  <div class="theme-preview-sidebar"></div>
+                  <div class="theme-preview-content"></div>
+                </div>
+                <span>Dark</span>
+              </label>
+              <label class="theme-option">
+                <input type="radio" name="theme" value="system">
+                <div class="theme-preview system">
+                  <div class="theme-preview-sidebar"></div>
+                  <div class="theme-preview-content"></div>
+                </div>
+                <span>System</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="settings-block">
+            <div class="subsection-header">
+              <h2>Language</h2>
+              <p class="subsection-description">Select your preferred language</p>
+            </div>
+            <div class="select-field">
+              <select>
+                <option selected>English (US)</option>
+                <option>English (UK)</option>
+                <option>Spanish</option>
+                <option>French</option>
+                <option>German</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="settings-block">
+            <div class="subsection-header">
+              <h2>Density</h2>
+              <p class="subsection-description">Adjust the spacing and density of the interface</p>
+            </div>
+            <div class="radio-group horizontal">
+              <label class="radio-option">
+                <input type="radio" name="density" value="compact">
+                <span class="radio-label">Compact</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="density" value="comfortable" checked>
+                <span class="radio-label">Comfortable</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="density" value="spacious">
+                <span class="radio-label">Spacious</span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Accounts Section -->
+        <section id="accounts-section" class="settings-section">
+          <h1 class="page-title">Connected Accounts</h1>
+
+          <div class="settings-block">
+            <div class="subsection-header">
+              <h2>Email Providers</h2>
+              <p class="subsection-description">Connect your email accounts to sync messages</p>
+            </div>
+            <div class="connections-list">
+              <div class="connection-item">
+                <div class="connection-icon google">
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z" fill="#4285F4"/>
+                    <path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 009 18z" fill="#34A853"/>
+                    <path d="M3.964 10.71c-.18-.54-.282-1.117-.282-1.71s.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 000 9c0 1.452.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05"/>
+                    <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 00.957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z" fill="#EA4335"/>
+                  </svg>
+                </div>
+                <div class="connection-info">
+                  <span class="connection-name">Google</span>
+                  <span class="connection-status connected">Connected</span>
+                </div>
+                <button class="btn btn-ghost">Disconnect</button>
+              </div>
+              <div class="connection-item">
+                <div class="connection-icon microsoft">
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <rect width="8.5" height="8.5" fill="#F25022"/>
+                    <rect x="9.5" width="8.5" height="8.5" fill="#7FBA00"/>
+                    <rect y="9.5" width="8.5" height="8.5" fill="#00A4EF"/>
+                    <rect x="9.5" y="9.5" width="8.5" height="8.5" fill="#FFB900"/>
+                  </svg>
+                </div>
+                <div class="connection-info">
+                  <span class="connection-name">Microsoft</span>
+                  <span class="connection-status">Not connected</span>
+                </div>
+                <button class="btn btn-secondary">Connect</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-block">
+            <div class="subsection-header">
+              <h2>Calendar</h2>
+              <p class="subsection-description">Sync your calendar to see events and schedule meetings</p>
+            </div>
+            <div class="connections-list">
+              <div class="connection-item">
+                <div class="connection-icon calendar">
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <rect x="2" y="3" width="14" height="13" rx="2" stroke="#4285F4" stroke-width="1.5"/>
+                    <path d="M2 7H16" stroke="#4285F4" stroke-width="1.5"/>
+                    <path d="M6 1V4M12 1V4" stroke="#4285F4" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="connection-info">
+                  <span class="connection-name">Google Calendar</span>
+                  <span class="connection-status connected">Connected</span>
+                </div>
+                <button class="btn btn-ghost">Disconnect</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-block">
+            <div class="subsection-header">
+              <h2>Developer Tools</h2>
+              <p class="subsection-description">Connect your development and productivity tools</p>
+            </div>
+            <div class="connections-list">
+              <div class="connection-item">
+                <div class="connection-icon github">
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M9 0C4.03 0 0 4.03 0 9c0 3.97 2.58 7.35 6.16 8.54.45.08.62-.19.62-.43v-1.68c-2.51.54-3.04-1.07-3.04-1.07-.41-1.04-1-1.32-1-1.32-.82-.56.06-.55.06-.55.9.06 1.38.93 1.38.93.8 1.38 2.1.98 2.62.75.08-.58.31-.98.57-1.2-2-.23-4.1-1-4.1-4.45 0-.98.35-1.78.93-2.41-.1-.22-.4-1.14.08-2.38 0 0 .76-.24 2.48.92a8.6 8.6 0 012.26-.3c.77 0 1.54.1 2.26.3 1.72-1.16 2.48-.92 2.48-.92.48 1.24.18 2.16.09 2.38.57.63.92 1.43.92 2.41 0 3.46-2.1 4.22-4.11 4.44.32.28.61.83.61 1.67v2.47c0 .24.16.52.62.43A9 9 0 0018 9c0-4.97-4.03-9-9-9z" fill="#24292f"/>
+                  </svg>
+                </div>
+                <div class="connection-info">
+                  <span class="connection-name">GitHub</span>
+                  <span class="connection-status">Not connected</span>
+                </div>
+                <button class="btn btn-secondary">Connect</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- General Section -->
+        <section id="general-section" class="settings-section">
+          <h1 class="page-title">General</h1>
+
+          <div class="settings-block">
+            <div class="subsection-header">
+              <h2>Workspace Name</h2>
+              <p class="subsection-description">The name of your workspace</p>
+            </div>
+            <div class="input-field">
+              <input type="text" value="Twenty" placeholder="Workspace name">
+            </div>
+          </div>
+
+          <div class="settings-block">
+            <div class="subsection-header">
+              <h2>Workspace Logo</h2>
+              <p class="subsection-description">Upload a logo for your workspace</p>
+            </div>
+            <div class="avatar-upload">
+              <div class="workspace-logo-preview">
+                <span>T</span>
+              </div>
+              <button class="btn btn-secondary">Upload</button>
+            </div>
+          </div>
+
+          <div class="settings-block danger-zone">
+            <div class="subsection-header">
+              <h2>Danger Zone</h2>
+              <p class="subsection-description">Irreversible and destructive actions</p>
+            </div>
+            <div class="danger-actions">
+              <button class="btn btn-danger">Delete Workspace</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Members Section -->
+        <section id="members-section" class="settings-section">
+          <h1 class="page-title">Members</h1>
+
+          <div class="settings-block">
+            <div class="subsection-header">
+              <h2>Team Members</h2>
+              <p class="subsection-description">Manage people in your workspace</p>
+            </div>
+            <div class="members-header">
+              <div class="search-box">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M11 11L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <input type="text" placeholder="Search members...">
+              </div>
+              <button class="btn btn-primary">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                Invite Member
+              </button>
+            </div>
+            <div class="members-table">
+              <div class="table-header">
+                <span class="col-name">Name</span>
+                <span class="col-email">Email</span>
+                <span class="col-role">Role</span>
+                <span class="col-actions"></span>
+              </div>
+              <div class="table-row">
+                <div class="col-name">
+                  <div class="member-avatar">JS</div>
+                  <span>John Smith</span>
+                </div>
+                <span class="col-email">john.smith@example.com</span>
+                <span class="col-role">
+                  <span class="role-badge admin">Admin</span>
+                </span>
+                <span class="col-actions">
+                  <button class="btn btn-ghost btn-icon">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <circle cx="8" cy="3" r="1" fill="currentColor"/>
+                      <circle cx="8" cy="8" r="1" fill="currentColor"/>
+                      <circle cx="8" cy="13" r="1" fill="currentColor"/>
+                    </svg>
+                  </button>
+                </span>
+              </div>
+              <div class="table-row">
+                <div class="col-name">
+                  <div class="member-avatar">AJ</div>
+                  <span>Alice Johnson</span>
+                </div>
+                <span class="col-email">alice.j@example.com</span>
+                <span class="col-role">
+                  <span class="role-badge member">Member</span>
+                </span>
+                <span class="col-actions">
+                  <button class="btn btn-ghost btn-icon">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <circle cx="8" cy="3" r="1" fill="currentColor"/>
+                      <circle cx="8" cy="8" r="1" fill="currentColor"/>
+                      <circle cx="8" cy="13" r="1" fill="currentColor"/>
+                    </svg>
+                  </button>
+                </span>
+              </div>
+              <div class="table-row">
+                <div class="col-name">
+                  <div class="member-avatar">BW</div>
+                  <span>Bob Williams</span>
+                </div>
+                <span class="col-email">bob.w@example.com</span>
+                <span class="col-role">
+                  <span class="role-badge member">Member</span>
+                </span>
+                <span class="col-actions">
+                  <button class="btn btn-ghost btn-icon">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <circle cx="8" cy="3" r="1" fill="currentColor"/>
+                      <circle cx="8" cy="8" r="1" fill="currentColor"/>
+                      <circle cx="8" cy="13" r="1" fill="currentColor"/>
+                    </svg>
+                  </button>
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Roles Section -->
+        <section id="roles-section" class="settings-section">
+          <h1 class="page-title">Roles & Permissions</h1>
+
+          <div class="settings-block">
+            <div class="subsection-header">
+              <h2>Roles</h2>
+              <p class="subsection-description">Manage roles and their permissions</p>
+            </div>
+            <div class="roles-list">
+              <div class="role-card">
+                <div class="role-header">
+                  <span class="role-name">Admin</span>
+                  <span class="role-members">2 members</span>
+                </div>
+                <p class="role-description">Full access to all workspace settings and data</p>
+              </div>
+              <div class="role-card">
+                <div class="role-header">
+                  <span class="role-name">Member</span>
+                  <span class="role-members">5 members</span>
+                </div>
+                <p class="role-description">Can view and edit data, but cannot manage workspace settings</p>
+              </div>
+              <div class="role-card">
+                <div class="role-header">
+                  <span class="role-name">Guest</span>
+                  <span class="role-members">1 member</span>
+                </div>
+                <p class="role-description">Limited view-only access to specific data</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Billing Section -->
+        <section id="billing-section" class="settings-section">
+          <h1 class="page-title">Billing</h1>
+
+          <div class="settings-block">
+            <div class="subsection-header">
+              <h2>Current Plan</h2>
+            </div>
+            <div class="plan-card">
+              <div class="plan-info">
+                <span class="plan-name">Pro Plan</span>
+                <span class="plan-price">$20<span>/month per user</span></span>
+              </div>
+              <button class="btn btn-secondary">Upgrade</button>
+            </div>
+          </div>
+
+          <div class="settings-block">
+            <div class="subsection-header">
+              <h2>Payment Method</h2>
+              <p class="subsection-description">Manage your payment information</p>
+            </div>
+            <div class="payment-method">
+              <div class="card-info">
+                <svg width="32" height="20" viewBox="0 0 32 20" fill="none">
+                  <rect width="32" height="20" rx="2" fill="#1A1F71"/>
+                  <path d="M12.5 14L14 6H16.5L15 14H12.5Z" fill="white"/>
+                  <path d="M21.5 6.2C21 6 20.2 5.8 19.2 5.8C16.7 5.8 15 7 15 8.8C15 10.1 16.2 10.8 17.1 11.3C18 11.8 18.3 12.1 18.3 12.5C18.3 13.1 17.5 13.4 16.8 13.4C15.8 13.4 15.3 13.3 14.5 12.9L14.2 12.8L13.9 14.6C14.5 14.9 15.6 15.1 16.8 15.1C19.5 15.1 21.2 13.9 21.2 12C21.2 10.9 20.5 10.1 19.2 9.4C18.4 9 17.9 8.7 17.9 8.3C17.9 7.9 18.4 7.5 19.3 7.5C20.1 7.5 20.7 7.7 21.1 7.9L21.3 8L21.5 6.2Z" fill="white"/>
+                </svg>
+                <div class="card-details">
+                  <span class="card-number">**** **** **** 4242</span>
+                  <span class="card-expiry">Expires 12/25</span>
+                </div>
+              </div>
+              <button class="btn btn-ghost">Edit</button>
+            </div>
+          </div>
+
+          <div class="settings-block">
+            <div class="subsection-header">
+              <h2>Billing History</h2>
+            </div>
+            <div class="billing-table">
+              <div class="table-header">
+                <span class="col-date">Date</span>
+                <span class="col-description">Description</span>
+                <span class="col-amount">Amount</span>
+                <span class="col-status">Status</span>
+              </div>
+              <div class="table-row">
+                <span class="col-date">Jan 1, 2025</span>
+                <span class="col-description">Pro Plan - Monthly</span>
+                <span class="col-amount">$60.00</span>
+                <span class="col-status"><span class="status-badge paid">Paid</span></span>
+              </div>
+              <div class="table-row">
+                <span class="col-date">Dec 1, 2024</span>
+                <span class="col-description">Pro Plan - Monthly</span>
+                <span class="col-amount">$60.00</span>
+                <span class="col-status"><span class="status-badge paid">Paid</span></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Data Model Section -->
+        <section id="data-model-section" class="settings-section">
+          <h1 class="page-title">Data Model</h1>
+
+          <div class="settings-block">
+            <div class="subsection-header">
+              <h2>Objects</h2>
+              <p class="subsection-description">Configure custom objects and their fields</p>
+            </div>
+            <div class="objects-list">
+              <div class="object-card">
+                <div class="object-icon">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M2 14C2 11.2386 4.68629 9 8 9C11.3137 9 14 11.2386 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="object-info">
+                  <span class="object-name">People</span>
+                  <span class="object-fields">12 fields</span>
+                </div>
+                <svg class="object-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="object-card">
+                <div class="object-icon">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <rect x="2" y="2" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M6 6H10M6 10H8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="object-info">
+                  <span class="object-name">Companies</span>
+                  <span class="object-fields">8 fields</span>
+                </div>
+                <svg class="object-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="object-card">
+                <div class="object-icon">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M2 4L8 8L14 4" stroke="currentColor" stroke-width="1.5"/>
+                    <rect x="2" y="4" width="12" height="9" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                  </svg>
+                </div>
+                <div class="object-info">
+                  <span class="object-name">Opportunities</span>
+                  <span class="object-fields">15 fields</span>
+                </div>
+                <svg class="object-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+            <button class="btn btn-secondary" style="margin-top: 16px;">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              Add Object
+            </button>
+          </div>
+        </section>
+
+        <!-- Feature Flags Section -->
+        <section id="feature-flags-section" class="settings-section">
+          <h1 class="page-title">Feature Flags</h1>
+
+          <div class="settings-block">
+            <div class="subsection-header">
+              <h2>Experimental Features</h2>
+              <p class="subsection-description">Enable or disable experimental features</p>
+            </div>
+            <div class="feature-flags-list">
+              <div class="feature-flag">
+                <div class="feature-flag-info">
+                  <span class="feature-flag-name">AI Assistant</span>
+                  <span class="feature-flag-description">Enable AI-powered features throughout the app</span>
+                </div>
+                <label class="toggle">
+                  <input type="checkbox" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="feature-flag">
+                <div class="feature-flag-info">
+                  <span class="feature-flag-name">Advanced Analytics</span>
+                  <span class="feature-flag-description">Access advanced reporting and analytics dashboard</span>
+                </div>
+                <label class="toggle">
+                  <input type="checkbox">
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="feature-flag">
+                <div class="feature-flag-info">
+                  <span class="feature-flag-name">Workflow Automation</span>
+                  <span class="feature-flag-description">Create automated workflows and triggers</span>
+                </div>
+                <label class="toggle">
+                  <input type="checkbox" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Emails & Calendar Section -->
+        <section id="emails-calendar-section" class="settings-section">
+          <h1 class="page-title">Emails & Calendar</h1>
+
+          <div class="settings-block">
+            <div class="subsection-header">
+              <h2>Email Sync</h2>
+              <p class="subsection-description">Configure how emails are synced with records</p>
+            </div>
+            <div class="checkbox-group">
+              <label class="checkbox-option">
+                <input type="checkbox" checked>
+                <span class="checkbox-label">Auto-sync emails with matching contacts</span>
+              </label>
+              <label class="checkbox-option">
+                <input type="checkbox" checked>
+                <span class="checkbox-label">Log sent emails automatically</span>
+              </label>
+              <label class="checkbox-option">
+                <input type="checkbox">
+                <span class="checkbox-label">Sync email attachments</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="settings-block">
+            <div class="subsection-header">
+              <h2>Calendar Settings</h2>
+              <p class="subsection-description">Manage calendar integration preferences</p>
+            </div>
+            <div class="checkbox-group">
+              <label class="checkbox-option">
+                <input type="checkbox" checked>
+                <span class="checkbox-label">Show calendar events in sidebar</span>
+              </label>
+              <label class="checkbox-option">
+                <input type="checkbox" checked>
+                <span class="checkbox-label">Auto-create events from meetings</span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Applications Section -->
+        <section id="applications-section" class="settings-section">
+          <h1 class="page-title">Applications</h1>
+
+          <div class="settings-block">
+            <div class="subsection-header">
+              <h2>Installed Apps</h2>
+              <p class="subsection-description">Manage your installed applications</p>
+            </div>
+            <div class="apps-grid">
+              <div class="app-card installed">
+                <div class="app-icon slack">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z" fill="#E01E5A"/>
+                  </svg>
+                </div>
+                <div class="app-info">
+                  <span class="app-name">Slack</span>
+                  <span class="app-description">Get notifications in Slack</span>
+                </div>
+                <button class="btn btn-ghost">Configure</button>
+              </div>
+              <div class="app-card">
+                <div class="app-icon zapier">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 1.97a4.5 4.5 0 0 0-.894-.894l1.97-1.97a.75.75 0 1 1 1.06 1.06l-.166-.166zm-9.788 5.558l-1.97 1.97a.75.75 0 1 1-1.06-1.06l1.97-1.97c.262.33.564.632.894.894l.166.166zM12 15a3 3 0 1 1 0-6 3 3 0 0 1 0 6z" fill="#FF4A00"/>
+                  </svg>
+                </div>
+                <div class="app-info">
+                  <span class="app-name">Zapier</span>
+                  <span class="app-description">Connect with 5000+ apps</span>
+                </div>
+                <button class="btn btn-secondary">Install</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- APIs Section -->
+        <section id="apis-section" class="settings-section">
+          <h1 class="page-title">APIs & Keys</h1>
+
+          <div class="settings-block">
+            <div class="subsection-header">
+              <h2>API Keys</h2>
+              <p class="subsection-description">Manage your API keys for programmatic access</p>
+            </div>
+            <div class="api-keys-list">
+              <div class="api-key-item">
+                <div class="api-key-info">
+                  <span class="api-key-name">Production Key</span>
+                  <code class="api-key-value">sk_live_****************************7f3a</code>
+                </div>
+                <div class="api-key-actions">
+                  <button class="btn btn-ghost btn-icon" title="Copy">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <rect x="5" y="5" width="9" height="9" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      <path d="M11 5V3C11 2.44772 10.5523 2 10 2H3C2.44772 2 2 2.44772 2 3V10C2 10.5523 2.44772 11 3 11H5" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                  </button>
+                  <button class="btn btn-ghost btn-icon" title="Regenerate">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <path d="M2 8C2 4.68629 4.68629 2 8 2C10.2208 2 12.1599 3.24212 13.1973 5.05025" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                      <path d="M14 8C14 11.3137 11.3137 14 8 14C5.77918 14 3.84006 12.7579 2.80269 10.9497" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                      <path d="M10 5H14V1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M6 11H2V15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="api-key-item">
+                <div class="api-key-info">
+                  <span class="api-key-name">Development Key</span>
+                  <code class="api-key-value">sk_test_****************************9b2c</code>
+                </div>
+                <div class="api-key-actions">
+                  <button class="btn btn-ghost btn-icon" title="Copy">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <rect x="5" y="5" width="9" height="9" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      <path d="M11 5V3C11 2.44772 10.5523 2 10 2H3C2.44772 2 2 2.44772 2 3V10C2 10.5523 2.44772 11 3 11H5" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                  </button>
+                  <button class="btn btn-ghost btn-icon" title="Regenerate">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <path d="M2 8C2 4.68629 4.68629 2 8 2C10.2208 2 12.1599 3.24212 13.1973 5.05025" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                      <path d="M14 8C14 11.3137 11.3137 14 8 14C5.77918 14 3.84006 12.7579 2.80269 10.9497" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                      <path d="M10 5H14V1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M6 11H2V15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <button class="btn btn-secondary" style="margin-top: 16px;">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              Create New Key
+            </button>
+          </div>
+
+          <div class="settings-block">
+            <div class="subsection-header">
+              <h2>REST API</h2>
+              <p class="subsection-description">Access the Twenty REST API</p>
+            </div>
+            <div class="api-info-card">
+              <div class="api-endpoint">
+                <span class="endpoint-label">Base URL</span>
+                <code class="endpoint-value">https://api.twenty.com/v1</code>
+              </div>
+              <a href="#" class="api-docs-link">
+                View API Documentation
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Webhooks Section -->
+        <section id="webhooks-section" class="settings-section">
+          <h1 class="page-title">Webhooks</h1>
+
+          <div class="settings-block">
+            <div class="subsection-header">
+              <h2>Webhook Endpoints</h2>
+              <p class="subsection-description">Configure webhooks to receive real-time updates</p>
+            </div>
+            <div class="webhooks-list">
+              <div class="webhook-item">
+                <div class="webhook-info">
+                  <span class="webhook-url">https://example.com/webhooks/twenty</span>
+                  <div class="webhook-events">
+                    <span class="event-tag">person.created</span>
+                    <span class="event-tag">person.updated</span>
+                    <span class="event-tag">+2 more</span>
+                  </div>
+                </div>
+                <div class="webhook-status active">Active</div>
+                <button class="btn btn-ghost">Edit</button>
+              </div>
+            </div>
+            <button class="btn btn-secondary" style="margin-top: 16px;">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              Add Webhook
+            </button>
+          </div>
+        </section>
+
+        <!-- Security Section -->
+        <section id="security-section" class="settings-section">
+          <h1 class="page-title">Security</h1>
+
+          <div class="settings-block">
+            <div class="subsection-header">
+              <h2>Two-Factor Authentication</h2>
+              <p class="subsection-description">Add an extra layer of security to your account</p>
+            </div>
+            <div class="security-option">
+              <div class="security-option-info">
+                <span class="security-option-title">Authenticator App</span>
+                <span class="security-option-status enabled">Enabled</span>
+              </div>
+              <button class="btn btn-ghost">Configure</button>
+            </div>
+          </div>
+
+          <div class="settings-block">
+            <div class="subsection-header">
+              <h2>Active Sessions</h2>
+              <p class="subsection-description">Manage your active login sessions</p>
+            </div>
+            <div class="sessions-list">
+              <div class="session-item current">
+                <div class="session-info">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <rect x="3" y="4" width="14" height="10" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M7 17H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M10 14V17" stroke="currentColor" stroke-width="1.5"/>
+                  </svg>
+                  <div class="session-details">
+                    <span class="session-device">MacBook Pro - Chrome</span>
+                    <span class="session-location">San Francisco, CA - Current session</span>
+                  </div>
+                </div>
+              </div>
+              <div class="session-item">
+                <div class="session-info">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <rect x="5" y="2" width="10" height="16" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M8 15H12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                  <div class="session-details">
+                    <span class="session-device">iPhone 14 - Safari</span>
+                    <span class="session-location">San Francisco, CA - Last active 2 hours ago</span>
+                  </div>
+                </div>
+                <button class="btn btn-ghost">Revoke</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-block">
+            <div class="subsection-header">
+              <h2>Password</h2>
+              <p class="subsection-description">Change your account password</p>
+            </div>
+            <button class="btn btn-secondary">Change Password</button>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Twenty Design System - UI Patterns & Flows</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="components.css">
+  <style>
+    body {
+      padding: 40px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .page-header {
+      margin-bottom: 48px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--color-border-primary);
+    }
+    .page-header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .page-header p {
+      color: var(--color-text-secondary);
+    }
+    .pattern-section {
+      margin-bottom: 64px;
+    }
+    .pattern-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .pattern-description {
+      color: var(--color-text-secondary);
+      margin-bottom: 24px;
+      max-width: 700px;
+    }
+    .pattern-demo {
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+    .pattern-demo-header {
+      padding: 12px 16px;
+      background: var(--color-bg-primary);
+      border-bottom: 1px solid var(--color-border-primary);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-text-secondary);
+    }
+    .pattern-demo-content {
+      padding: 24px;
+    }
+    .flow-steps {
+      display: flex;
+      gap: 16px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+    .flow-step {
+      flex: 1;
+      min-width: 200px;
+      max-width: 300px;
+      padding: 16px;
+      background: var(--color-bg-primary);
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-lg);
+    }
+    .flow-step-number {
+      width: 24px;
+      height: 24px;
+      background: var(--color-primary);
+      color: white;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .flow-step-title {
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+    .flow-step-desc {
+      font-size: 12px;
+      color: var(--color-text-secondary);
+    }
+    .mini-app {
+      display: flex;
+      background: var(--color-bg-primary);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      height: 400px;
+      border: 1px solid var(--color-border-primary);
+    }
+    .mini-sidebar {
+      width: 200px;
+      background: var(--color-bg-secondary);
+      border-right: 1px solid var(--color-border-primary);
+      padding: 12px;
+    }
+    .mini-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .mini-topbar {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--color-border-primary);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .mini-content {
+      flex: 1;
+      padding: 16px;
+      overflow: auto;
+    }
+    .mini-sidepanel {
+      width: 320px;
+      border-left: 1px solid var(--color-border-primary);
+      display: flex;
+      flex-direction: column;
+    }
+    .mini-sidepanel-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--color-border-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .mini-sidepanel-content {
+      flex: 1;
+      padding: 16px;
+      overflow: auto;
+    }
+    .state-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 16px;
+    }
+    .state-item {
+      padding: 16px;
+      background: var(--color-bg-primary);
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-lg);
+      text-align: center;
+    }
+    .state-item-label {
+      font-size: 11px;
+      color: var(--color-text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 12px;
+    }
+    .interaction-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 16px;
+    }
+    .timeline-item {
+      display: flex;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--color-border-secondary);
+    }
+    .timeline-item:last-child {
+      border-bottom: none;
+    }
+    .timeline-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--color-bg-tertiary);
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .timeline-content {
+      flex: 1;
+    }
+    .timeline-title {
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+    .timeline-desc {
+      font-size: 12px;
+      color: var(--color-text-secondary);
+    }
+    .keyboard-shortcuts {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
+    }
+    .shortcut-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      background: var(--color-bg-primary);
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-md);
+    }
+    .shortcut-keys {
+      display: flex;
+      gap: 4px;
+    }
+    .key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 6px;
+      background: var(--color-bg-tertiary);
+      border: 1px solid var(--color-border-primary);
+      border-radius: 4px;
+      font-size: 11px;
+      font-family: var(--font-family-mono);
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header">
+    <h1>UI Patterns & User Flows</h1>
+    <p>Common interaction patterns and user flows based on the Twenty design system</p>
+  </header>
+
+  <!-- App Layout Pattern -->
+  <section class="pattern-section">
+    <h2 class="pattern-title">App Layout</h2>
+    <p class="pattern-description">The standard application layout with sidebar navigation, main content area, and optional side panel for record details.</p>
+
+    <div class="pattern-demo">
+      <div class="pattern-demo-header">Index View with Side Panel</div>
+      <div class="pattern-demo-content">
+        <div class="mini-app">
+          <div class="mini-sidebar">
+            <div class="flex items-center gap-2 mb-4 p-2">
+              <div class="avatar avatar-sm avatar-square avatar-color-1">T</div>
+              <span class="font-medium text-sm">Twenty</span>
+            </div>
+            <nav class="nav">
+              <span class="nav-section-title">Menu</span>
+              <a class="nav-item active">
+                <svg class="nav-item-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M2 14C2 11.24 4.69 9 8 9C11.31 9 14 11.24 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <span class="nav-item-text">People</span>
+              </a>
+              <a class="nav-item">
+                <svg class="nav-item-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="10" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M6 6H10M6 10H8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <span class="nav-item-text">Companies</span>
+              </a>
+              <a class="nav-item">
+                <svg class="nav-item-icon" width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="3" y="3" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M6 6L7 7L10 4M6 10H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="nav-item-text">Tasks</span>
+              </a>
+            </nav>
+          </div>
+          <div class="mini-main">
+            <div class="mini-topbar">
+              <span class="font-medium">People</span>
+              <div class="flex-1"></div>
+              <button class="btn btn-secondary btn-sm">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M6 1V6H1M8 13V8H13M1 8H6V13M13 6H8V1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                Filter
+              </button>
+              <button class="btn btn-primary btn-sm">+ New</button>
+            </div>
+            <div class="mini-content">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-3 p-2 rounded-md" style="background: var(--color-accent-light);">
+                  <input type="checkbox" class="checkbox-input" checked>
+                  <div class="avatar avatar-sm avatar-color-1">JD</div>
+                  <span class="text-sm font-medium">John Doe</span>
+                  <span class="text-sm text-secondary flex-1">john@example.com</span>
+                  <span class="tag tag-sm tag-green">Customer</span>
+                </div>
+                <div class="flex items-center gap-3 p-2 rounded-md hover:bg-gray" style="background: var(--color-bg-primary);">
+                  <input type="checkbox" class="checkbox-input">
+                  <div class="avatar avatar-sm avatar-color-2">AS</div>
+                  <span class="text-sm font-medium">Alice Smith</span>
+                  <span class="text-sm text-secondary flex-1">alice@example.com</span>
+                  <span class="tag tag-sm tag-blue">Lead</span>
+                </div>
+                <div class="flex items-center gap-3 p-2 rounded-md" style="background: var(--color-bg-primary);">
+                  <input type="checkbox" class="checkbox-input">
+                  <div class="avatar avatar-sm avatar-color-3">BW</div>
+                  <span class="text-sm font-medium">Bob Wilson</span>
+                  <span class="text-sm text-secondary flex-1">bob@example.com</span>
+                  <span class="tag tag-sm tag-purple">Partner</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mini-sidepanel">
+            <div class="mini-sidepanel-header">
+              <div class="flex items-center gap-2">
+                <button class="btn btn-ghost btn-icon btn-sm">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 3L4 7L9 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <span class="text-sm">John Doe</span>
+              </div>
+              <button class="btn btn-ghost btn-icon btn-sm">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 3L11 11M11 3L3 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+            <div class="mini-sidepanel-content">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="avatar avatar-lg avatar-color-1">JD</div>
+                <div>
+                  <div class="font-semibold">John Doe</div>
+                  <div class="text-sm text-secondary">john@example.com</div>
+                </div>
+              </div>
+              <div class="tabs mb-4">
+                <button class="tab active">Overview</button>
+                <button class="tab">Timeline</button>
+                <button class="tab">Tasks</button>
+              </div>
+              <div class="flex flex-col gap-3">
+                <div>
+                  <label class="text-xs text-tertiary">Email</label>
+                  <div class="text-sm">john@example.com</div>
+                </div>
+                <div>
+                  <label class="text-xs text-tertiary">Phone</label>
+                  <div class="text-sm">+1 555-0123</div>
+                </div>
+                <div>
+                  <label class="text-xs text-tertiary">Company</label>
+                  <div class="text-sm flex items-center gap-2">
+                    <div class="avatar avatar-xs avatar-square avatar-color-4">A</div>
+                    Acme Corp
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter Flow -->
+  <section class="pattern-section">
+    <h2 class="pattern-title">Filter Flow</h2>
+    <p class="pattern-description">How users add, modify, and remove filters to narrow down data in list views.</p>
+
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="flow-step-number">1</div>
+        <div class="flow-step-title">Click Add Filter</div>
+        <div class="flow-step-desc">User clicks the filter button in the view bar to open the filter menu.</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step-number">2</div>
+        <div class="flow-step-title">Select Field</div>
+        <div class="flow-step-desc">Dropdown shows all available fields. User selects the field to filter by.</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step-number">3</div>
+        <div class="flow-step-title">Choose Operator</div>
+        <div class="flow-step-desc">Select comparison operator: is, is not, contains, starts with, etc.</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step-number">4</div>
+        <div class="flow-step-title">Enter Value</div>
+        <div class="flow-step-desc">Input the filter value. Type varies by field type (text, select, date).</div>
+      </div>
+    </div>
+
+    <div class="pattern-demo mt-6">
+      <div class="pattern-demo-header">Filter Components</div>
+      <div class="pattern-demo-content">
+        <div class="flex flex-wrap gap-3 items-center">
+          <button class="btn btn-secondary btn-sm">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 3.5H12M4 7H10M6 10.5H8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            Add Filter
+          </button>
+
+          <div class="flex items-center gap-1 p-1 bg-white border rounded-md" style="border-color: var(--color-border-primary);">
+            <span class="tag tag-sm tag-gray">Status</span>
+            <span class="text-xs text-tertiary">is</span>
+            <span class="tag tag-sm tag-green">Active</span>
+            <button class="btn btn-ghost btn-icon btn-sm" style="width: 20px; height: 20px;">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 2L8 8M8 2L2 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-1 p-1 bg-white border rounded-md" style="border-color: var(--color-border-primary);">
+            <span class="tag tag-sm tag-gray">Created</span>
+            <span class="text-xs text-tertiary">after</span>
+            <span class="text-xs font-medium">Jan 1, 2024</span>
+            <button class="btn btn-ghost btn-icon btn-sm" style="width: 20px; height: 20px;">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 2L8 8M8 2L2 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Component States -->
+  <section class="pattern-section">
+    <h2 class="pattern-title">Component States</h2>
+    <p class="pattern-description">Every interactive component has multiple states to provide feedback during user interaction.</p>
+
+    <div class="pattern-demo">
+      <div class="pattern-demo-header">Button States</div>
+      <div class="pattern-demo-content">
+        <div class="state-grid">
+          <div class="state-item">
+            <button class="btn btn-primary">Default</button>
+            <div class="state-item-label">Default</div>
+          </div>
+          <div class="state-item">
+            <button class="btn btn-primary" style="background: var(--color-primary-hover);">Hover</button>
+            <div class="state-item-label">Hover</div>
+          </div>
+          <div class="state-item">
+            <button class="btn btn-primary" style="background: var(--color-primary-pressed);">Pressed</button>
+            <div class="state-item-label">Pressed</div>
+          </div>
+          <div class="state-item">
+            <button class="btn btn-primary" style="box-shadow: var(--shadow-focus);">Focus</button>
+            <div class="state-item-label">Focus</div>
+          </div>
+          <div class="state-item">
+            <button class="btn btn-primary" disabled>Disabled</button>
+            <div class="state-item-label">Disabled</div>
+          </div>
+          <div class="state-item">
+            <button class="btn btn-primary">
+              <span class="loader loader-sm" style="border-color: rgba(255,255,255,0.3); border-top-color: white;"></span>
+              Loading
+            </button>
+            <div class="state-item-label">Loading</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pattern-demo mt-4">
+      <div class="pattern-demo-header">Input States</div>
+      <div class="pattern-demo-content">
+        <div class="state-grid">
+          <div class="state-item">
+            <input class="input" placeholder="Placeholder" style="width: 140px;">
+            <div class="state-item-label">Default</div>
+          </div>
+          <div class="state-item">
+            <input class="input" value="John Doe" style="width: 140px; border-color: var(--color-border-focus); box-shadow: var(--shadow-focus);">
+            <div class="state-item-label">Focus</div>
+          </div>
+          <div class="state-item">
+            <input class="input input-error" value="Invalid" style="width: 140px;">
+            <div class="state-item-label">Error</div>
+          </div>
+          <div class="state-item">
+            <input class="input" value="Disabled" disabled style="width: 140px;">
+            <div class="state-item-label">Disabled</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pattern-demo mt-4">
+      <div class="pattern-demo-header">Table Row States</div>
+      <div class="pattern-demo-content">
+        <div class="flex flex-col gap-0 bg-white border rounded-lg overflow-hidden" style="border-color: var(--color-border-primary);">
+          <div class="flex items-center gap-3 p-3 border-b" style="border-color: var(--color-border-secondary);">
+            <input type="checkbox" class="checkbox-input">
+            <span class="text-sm">Default row</span>
+          </div>
+          <div class="flex items-center gap-3 p-3 border-b" style="border-color: var(--color-border-secondary); background: var(--color-bg-hover);">
+            <input type="checkbox" class="checkbox-input">
+            <span class="text-sm">Hover row</span>
+          </div>
+          <div class="flex items-center gap-3 p-3 border-b" style="border-color: var(--color-border-secondary); background: var(--color-accent-light);">
+            <input type="checkbox" class="checkbox-input" checked>
+            <span class="text-sm">Selected row</span>
+          </div>
+          <div class="flex items-center gap-3 p-3" style="background: var(--color-accent-lighter);">
+            <input type="checkbox" class="checkbox-input">
+            <span class="text-sm">Active/focused row</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Loading States -->
+  <section class="pattern-section">
+    <h2 class="pattern-title">Loading States</h2>
+    <p class="pattern-description">Different loading patterns for various contexts - from full page loads to inline updates.</p>
+
+    <div class="pattern-demo">
+      <div class="pattern-demo-header">Skeleton Loading</div>
+      <div class="pattern-demo-content">
+        <div class="flex gap-6">
+          <!-- List skeleton -->
+          <div class="flex-1">
+            <div class="text-xs text-tertiary mb-2">List View Loading</div>
+            <div class="bg-white border rounded-lg p-3" style="border-color: var(--color-border-primary);">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="skeleton" style="width: 32px; height: 32px; border-radius: 50%;"></div>
+                <div class="flex-1">
+                  <div class="skeleton skeleton-text" style="width: 60%;"></div>
+                  <div class="skeleton skeleton-text" style="width: 40%;"></div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 mb-3">
+                <div class="skeleton" style="width: 32px; height: 32px; border-radius: 50%;"></div>
+                <div class="flex-1">
+                  <div class="skeleton skeleton-text" style="width: 50%;"></div>
+                  <div class="skeleton skeleton-text" style="width: 35%;"></div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="skeleton" style="width: 32px; height: 32px; border-radius: 50%;"></div>
+                <div class="flex-1">
+                  <div class="skeleton skeleton-text" style="width: 55%;"></div>
+                  <div class="skeleton skeleton-text" style="width: 45%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Card skeleton -->
+          <div class="flex-1">
+            <div class="text-xs text-tertiary mb-2">Card Loading</div>
+            <div class="bg-white border rounded-lg p-4" style="border-color: var(--color-border-primary);">
+              <div class="skeleton" style="width: 100%; height: 120px; margin-bottom: 12px;"></div>
+              <div class="skeleton skeleton-title"></div>
+              <div class="skeleton skeleton-text"></div>
+              <div class="skeleton skeleton-text" style="width: 60%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pattern-demo mt-4">
+      <div class="pattern-demo-header">Spinner Contexts</div>
+      <div class="pattern-demo-content">
+        <div class="flex gap-6 items-start">
+          <div class="text-center">
+            <button class="btn btn-primary">
+              <span class="loader loader-sm" style="border-color: rgba(255,255,255,0.3); border-top-color: white;"></span>
+              Saving...
+            </button>
+            <div class="text-xs text-tertiary mt-2">Button Loading</div>
+          </div>
+          <div class="text-center">
+            <div class="flex items-center gap-2 p-3 bg-white border rounded-lg" style="border-color: var(--color-border-primary);">
+              <span class="loader"></span>
+              <span class="text-sm">Loading data...</span>
+            </div>
+            <div class="text-xs text-tertiary mt-2">Inline Loading</div>
+          </div>
+          <div class="text-center">
+            <div class="flex flex-col items-center justify-center p-8 bg-white border rounded-lg" style="border-color: var(--color-border-primary);">
+              <span class="loader loader-lg mb-3"></span>
+              <span class="text-sm text-secondary">Loading...</span>
+            </div>
+            <div class="text-xs text-tertiary mt-2">Page Loading</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Empty States -->
+  <section class="pattern-section">
+    <h2 class="pattern-title">Empty States</h2>
+    <p class="pattern-description">Meaningful empty states guide users on what to do next when there's no data to display.</p>
+
+    <div class="pattern-demo">
+      <div class="pattern-demo-header">Empty State Examples</div>
+      <div class="pattern-demo-content">
+        <div class="flex gap-6">
+          <div class="flex-1 flex flex-col items-center justify-center p-8 bg-white border rounded-lg text-center" style="border-color: var(--color-border-primary);">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" style="color: var(--color-text-tertiary); margin-bottom: 16px;">
+              <circle cx="24" cy="18" r="8" stroke="currentColor" stroke-width="2"/>
+              <path d="M8 42C8 33.16 15.16 26 24 26C32.84 26 40 33.16 40 42" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <div class="font-medium mb-1">No people yet</div>
+            <div class="text-sm text-secondary mb-4">Add your first person to get started</div>
+            <button class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              Add Person
+            </button>
+          </div>
+          <div class="flex-1 flex flex-col items-center justify-center p-8 bg-white border rounded-lg text-center" style="border-color: var(--color-border-primary);">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" style="color: var(--color-text-tertiary); margin-bottom: 16px;">
+              <circle cx="20" cy="20" r="12" stroke="currentColor" stroke-width="2"/>
+              <path d="M30 30L40 40" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <div class="font-medium mb-1">No results found</div>
+            <div class="text-sm text-secondary mb-4">Try adjusting your search or filters</div>
+            <button class="btn btn-secondary">Clear Filters</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Keyboard Shortcuts -->
+  <section class="pattern-section">
+    <h2 class="pattern-title">Keyboard Shortcuts</h2>
+    <p class="pattern-description">Power users can navigate and perform actions quickly using keyboard shortcuts.</p>
+
+    <div class="pattern-demo">
+      <div class="pattern-demo-header">Global Shortcuts</div>
+      <div class="pattern-demo-content">
+        <div class="keyboard-shortcuts">
+          <div class="shortcut-item">
+            <span class="text-sm">Command Palette</span>
+            <div class="shortcut-keys"><span class="key">⌘</span><span class="key">K</span></div>
+          </div>
+          <div class="shortcut-item">
+            <span class="text-sm">New Record</span>
+            <div class="shortcut-keys"><span class="key">⌘</span><span class="key">N</span></div>
+          </div>
+          <div class="shortcut-item">
+            <span class="text-sm">Settings</span>
+            <div class="shortcut-keys"><span class="key">⌘</span><span class="key">,</span></div>
+          </div>
+          <div class="shortcut-item">
+            <span class="text-sm">Search</span>
+            <div class="shortcut-keys"><span class="key">⌘</span><span class="key">⇧</span><span class="key">F</span></div>
+          </div>
+          <div class="shortcut-item">
+            <span class="text-sm">Help</span>
+            <div class="shortcut-keys"><span class="key">⇧</span><span class="key">?</span></div>
+          </div>
+          <div class="shortcut-item">
+            <span class="text-sm">Close Panel</span>
+            <div class="shortcut-keys"><span class="key">Esc</span></div>
+          </div>
+          <div class="shortcut-item">
+            <span class="text-sm">Save</span>
+            <div class="shortcut-keys"><span class="key">⌘</span><span class="key">S</span></div>
+          </div>
+          <div class="shortcut-item">
+            <span class="text-sm">Delete</span>
+            <div class="shortcut-keys"><span class="key">⌘</span><span class="key">⌫</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pattern-demo mt-4">
+      <div class="pattern-demo-header">Navigation Shortcuts</div>
+      <div class="pattern-demo-content">
+        <div class="keyboard-shortcuts">
+          <div class="shortcut-item">
+            <span class="text-sm">Go to People</span>
+            <div class="shortcut-keys"><span class="key">G</span><span class="key">P</span></div>
+          </div>
+          <div class="shortcut-item">
+            <span class="text-sm">Go to Companies</span>
+            <div class="shortcut-keys"><span class="key">G</span><span class="key">C</span></div>
+          </div>
+          <div class="shortcut-item">
+            <span class="text-sm">Go to Tasks</span>
+            <div class="shortcut-keys"><span class="key">G</span><span class="key">T</span></div>
+          </div>
+          <div class="shortcut-item">
+            <span class="text-sm">Next Record</span>
+            <div class="shortcut-keys"><span class="key">J</span></div>
+          </div>
+          <div class="shortcut-item">
+            <span class="text-sm">Previous Record</span>
+            <div class="shortcut-keys"><span class="key">K</span></div>
+          </div>
+          <div class="shortcut-item">
+            <span class="text-sm">Open Record</span>
+            <div class="shortcut-keys"><span class="key">Enter</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feedback Patterns -->
+  <section class="pattern-section">
+    <h2 class="pattern-title">Feedback Patterns</h2>
+    <p class="pattern-description">Provide clear feedback for user actions through toasts, banners, and inline messages.</p>
+
+    <div class="pattern-demo">
+      <div class="pattern-demo-header">Toast Notifications</div>
+      <div class="pattern-demo-content">
+        <div class="flex flex-col gap-3" style="max-width: 360px;">
+          <div class="banner banner-success">
+            <svg class="banner-icon" width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M6 10L9 13L14 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div class="banner-content">
+              <div class="banner-title">Changes saved</div>
+            </div>
+            <button class="btn btn-ghost btn-icon btn-sm"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 3L11 11M11 3L3 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+          </div>
+          <div class="banner banner-error">
+            <svg class="banner-icon" width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M7 7L13 13M13 7L7 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <div class="banner-content">
+              <div class="banner-title">Failed to save</div>
+              <div class="banner-description">Please check your connection and try again.</div>
+            </div>
+            <button class="btn btn-ghost btn-icon btn-sm"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 3L11 11M11 3L3 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pattern-demo mt-4">
+      <div class="pattern-demo-header">Confirmation Dialog</div>
+      <div class="pattern-demo-content">
+        <div class="bg-white border rounded-xl p-6" style="border-color: var(--color-border-primary); max-width: 400px;">
+          <h3 class="font-semibold text-lg mb-2">Delete record?</h3>
+          <p class="text-sm text-secondary mb-6">This action cannot be undone. The record will be moved to trash and permanently deleted after 30 days.</p>
+          <div class="flex justify-end gap-3">
+            <button class="btn btn-secondary">Cancel</button>
+            <button class="btn btn-danger">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script type="module">
+    import { initComponents } from './components.js';
+    initComponents();
+  </script>
+</body>
+</html>

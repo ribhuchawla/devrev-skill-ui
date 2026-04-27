@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Twenty Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="components.css">
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 40px;
+    }
+    .welcome {
+      text-align: center;
+      max-width: 600px;
+    }
+    .welcome-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 24px;
+      background: var(--color-avatar-1);
+      border-radius: var(--radius-xl);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 32px;
+      font-weight: 700;
+    }
+    .welcome h1 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .welcome p {
+      font-size: 16px;
+      color: var(--color-text-secondary);
+      margin-bottom: 32px;
+    }
+    .links {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .link-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 32px;
+      background: var(--color-bg-primary);
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-lg);
+      text-decoration: none;
+      color: var(--color-text-primary);
+      transition: var(--transition-all);
+      min-width: 180px;
+    }
+    .link-card:hover {
+      border-color: var(--color-text-tertiary);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+    .link-card svg {
+      margin-bottom: 12px;
+      color: var(--color-accent);
+    }
+    .link-card-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .link-card-desc {
+      font-size: 12px;
+      color: var(--color-text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <div class="welcome">
+    <div class="welcome-icon">T</div>
+    <h1>Twenty Design System</h1>
+    <p>A comprehensive UI component library based on the Twenty CRM design system. Build consistent, beautiful interfaces.</p>
+
+    <div class="links">
+      <a href="demo.html" class="link-card">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <rect x="4" y="4" width="10" height="10" rx="2" stroke="currentColor" stroke-width="2"/>
+          <rect x="18" y="4" width="10" height="10" rx="2" stroke="currentColor" stroke-width="2"/>
+          <rect x="4" y="18" width="10" height="10" rx="2" stroke="currentColor" stroke-width="2"/>
+          <rect x="18" y="18" width="10" height="10" rx="2" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <span class="link-card-title">Components</span>
+        <span class="link-card-desc">View all UI components</span>
+      </a>
+
+      <a href="patterns.html" class="link-card">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <path d="M6 8H26M6 16H26M6 24H18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="link-card-title">Patterns</span>
+        <span class="link-card-desc">User flows & interactions</span>
+      </a>
+
+      <a href="../index.html" class="link-card">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="10" r="4" stroke="currentColor" stroke-width="2"/>
+          <path d="M8 26C8 21.58 11.58 18 16 18C20.42 18 24 21.58 24 26" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="link-card-title">Settings Page</span>
+        <span class="link-card-desc">Example implementation</span>
+      </a>
+    </div>
+  </div>
+</body>
+</html>
